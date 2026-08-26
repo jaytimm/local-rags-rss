@@ -1,11 +1,28 @@
 # Local Rags RSS
 
-A reproducible national directory of **live, publisher-owned RSS and Atom
-feeds** for US local and state newspapers.
+Local Rags RSS is a derived resource built on existing national local-media
+datasets. It does not attempt to create a new inventory of US newspapers from
+scratch.
 
-[`output/local_rags_rss.csv`](output/local_rags_rss.csv) — one row per
-selected unique feed URL, **1,612 feeds** across all 50 states and Washington,
-DC (2026-08-26 national run).
+The outlet backbone comes from **3DLNews**, which itself extends the **Local
+Memory Project** registry of local newspapers, television stations, and radio
+stations. We reuse that existing work — including outlet names, websites,
+geography, and supplied RSS metadata — as the starting point for this
+directory.
+
+Our contribution is downstream: we check those inherited feed candidates
+against the live web, discover current feeds when the supplied ones fail,
+reconcile publication identities, and select usable canonical feeds. The
+result is a current geographic source index connecting local newspapers to
+working RSS and Atom endpoints.
+
+That index can serve as a routing layer for place-based news collection:
+resolve a place, identify the local publications that cover it, retrieve
+current feed items, and pass them to downstream search, mapping, or LLM/RAG
+systems.
+
+The initial release contains **1,612 validated feed URLs** covering all 50
+states and Washington, DC: [`output/local_rags_rss.csv`](output/local_rags_rss.csv).
 
 ## Output
 
