@@ -1,3 +1,5 @@
+.Rproj.user
+.Rhistory
 _targets/
 data-raw/*
 data-intermediate/*

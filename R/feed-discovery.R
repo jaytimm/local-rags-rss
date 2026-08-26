@@ -35,8 +35,8 @@ inspect_homepage <- function(homepage, timeout = 12) {
       homepage,
       httr::timeout(timeout),
       httr::user_agent(paste(
-        "local-rags/0.1",
-        "(+https://github.com/jaytimm/local-rags)"
+        "local-rags-rss/0.1",
+        "(+https://github.com/jaytimm/local-rags-rss)"
       ))
     ),
     error = identity

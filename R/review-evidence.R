@@ -16,7 +16,7 @@ fetch_feed_evidence <- function(feed_url, timeout = 10, item_limit = 8L) {
   response <- tryCatch(
     httr::GET(
       feed_url, httr::timeout(timeout),
-      httr::user_agent("local-rags/0.1 (+https://github.com/jaytimm/local-rags)")
+      httr::user_agent("local-rags-rss/0.1 (+https://github.com/jaytimm/local-rags-rss)")
     ),
     error = identity
   )
@@ -81,7 +81,7 @@ fetch_homepage_evidence <- function(homepage, timeout = 10) {
   response <- tryCatch(
     httr::GET(
       homepage, httr::timeout(timeout),
-      httr::user_agent("local-rags/0.1 (+https://github.com/jaytimm/local-rags)")
+      httr::user_agent("local-rags-rss/0.1 (+https://github.com/jaytimm/local-rags-rss)")
     ),
     error = identity
   )

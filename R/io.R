@@ -32,8 +32,8 @@ download_source <- function(source_row, destination_dir = "data-raw") {
   response <- httr::GET(
     source_row$url,
     httr::user_agent(paste(
-      "local-rags/0.1",
-      "(+https://github.com/jaytimm/local-rags)"
+      "local-rags-rss/0.1",
+      "(+https://github.com/jaytimm/local-rags-rss)"
     )),
     httr::timeout(120),
     httr::write_disk(temporary, overwrite = TRUE)

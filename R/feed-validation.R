@@ -71,8 +71,8 @@ validate_feed <- function(feed_url, timeout = 12) {
       feed_url,
       httr::timeout(timeout),
       httr::user_agent(paste(
-        "local-rags/0.1",
-        "(+https://github.com/jaytimm/local-rags)"
+        "local-rags-rss/0.1",
+        "(+https://github.com/jaytimm/local-rags-rss)"
       ))
     ),
     error = identity

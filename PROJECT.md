@@ -186,7 +186,7 @@ the time of this handoff, all applicable tests pass.
 The pipeline and data product already work. Extraction into a new repository
 should mainly add ordinary project infrastructure:
 
-1. ~~move this directory to its own Git repository~~ (done: `packages/local-rags`);
+1. ~~move this directory to its own Git repository~~ (done: `packages/local-rags-rss`);
 2. choose a repository name and license for this project's code and data;
 3. update the HTTP user-agent URL, which currently points at the `textpress`
    repository;
