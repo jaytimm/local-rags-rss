@@ -156,7 +156,7 @@ alone.
 The following are working data and should remain ignored:
 
 ```text
-data-raw/            downloaded upstream snapshots
+data-raw/            downloaded upstream snapshots (created by run-stage1.R)
 data-intermediate/   normalized inputs, HTTP caches, ledgers, audits, review data
 ```
 
