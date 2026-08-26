@@ -1,18 +1,50 @@
 # Local Rags RSS
 
 A reproducible national directory of **live, publisher-owned RSS and Atom
-feeds** for US local and state newspapers. "Rags" means newspapers. This is not
-a retrieval-augmented-generation project, and it is not a republication of
-3DLNews article data.
+feeds** for US local and state newspapers.
 
-The only published product is [`output/local_rags_rss.csv`](output/local_rags_rss.csv):
-one row per selected unique feed URL, covering all 50 states and Washington, DC
-(**1,612 feeds** as of the 2026-08-26 national run).
+[`output/local_rags_rss.csv`](output/local_rags_rss.csv) — one row per
+selected unique feed URL, **1,612 feeds** across all 50 states and Washington,
+DC (2026-08-26 national run).
 
-## Upstream: 3DLNews
+## Output
+
+21 columns: `source_id`, `outlet_id`, `outlet`, `outlet_aliases`, `state`,
+`state_abbr`, `county`, `fips`, `homepage`, `feed_url`, `feed_type`,
+`feed_title`, `discovery_method`, `freshness`, `latest_item_at`, `checked_at`,
+`source_record_ids`, `3dl_source_lists`, `covered_outlet_count`,
+`covered_outlets`, `selection_status`.
+
+| outlet | state | county | feed_url | discovery_method | freshness | covered_outlet_count | selection_status |
+| --- | --- | --- | --- | --- | --- | ---: | --- |
+| Alaska Native News | AK | Kenai Peninsula Borough | `https://alaska-native-news.com/feed/` | autodiscovery | active | 1 | automatic |
+| Peninsula Clarion | AK | Kenai Peninsula Borough | `https://www.peninsulaclarion.com/feed/` | common_path | active | 2 | automatic_shared_feed |
+| Hartselle Enquirer | AL | Morgan County | `https://www.hartselleenquirer.com/feed/` | common_path | active | 1 | manual_canonical |
+| Daily Home | AL | Talladega County | `https://www.annistonstar.com/search/?f=rss&t=article&c=the_daily_home&l=50&s=start_time&sd=desc` | source_supplied | active | 2 | automatic_shared_feed |
+
+Each row also carries `homepage`, `feed_title`, `latest_item_at`, `checked_at`,
+upstream record IDs, and alias/coverage fields for reconciled outlets.
+
+## Upstream
+
+### Local Memory Project
+
+3DLNews extends the **Local Memory Project** (LMP) US local news media dataset,
+originally built to help communities collect stories from nearby publishers:
+
+> Nwala, A. C., Weigle, M. C., Ziegler, A. B., Aizman, A., & Nelson, M. L. (2017).
+> *Local Memory Project: Providing Tools to Build Collections of Stories for Local
+> Events from Local Sources*. JCDL 2017.
+> <https://doi.org/10.1109/JCDL.2017.7991576>
+
+LMP assembled a nationwide registry of local newspapers, TV, and radio outlets
+with websites, geo-coordinates, and RSS metadata — the lineage this feed directory
+eventually inherits.
+
+### 3DLNews
 
 The outlet backbone and initial feed seeds come from **3DLNews**, an
-MIT-licensed US local media resource:
+MIT-licensed US local media resource built from an extended LMP registry:
 
 > Ariyarathne, G., & Nwala, A. C. (2024). *3DLNews: A Three-decade Dataset of US
 > Local News Articles*. arXiv:2408.04716.
@@ -80,13 +112,6 @@ do not mean those directories were independently crawled here.
 Most selected feeds were found or confirmed on the live web rather than taken
 at face value from the upstream seed.
 
-## Credit
-
-Cite 3DLNews for the upstream media resource and article dataset. Credit Local
-Rags RSS for the validated live-feed directory, discovery and reconciliation
-pipeline, override judgments, and released CSV. The published table is
-**derived work**, not a raw extract.
-
 ## Build
 
 ```sh
@@ -136,10 +161,11 @@ config/             3DL source, RSS discovery paths, reviewed overrides
 R/                  ingestion, validation, discovery, reconciliation, review
 scripts/            executable pipeline and review stages
 tests/              executable checks
-data-raw/           downloaded 3DL snapshot (ignored)
 data-intermediate/  checkpoints, audits, and review tables (ignored)
 output/              one published nationwide CSV
 ```
+
+`run-stage1.R` downloads the upstream snapshot into `data-raw/` (created on first run; ignored by git).
 
 Maintainer handoff, unresolved review queue, retention rules, standalone-repo
 checklist, and `textpress` integration notes: [`PROJECT.md`](PROJECT.md).
