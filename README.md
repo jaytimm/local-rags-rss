@@ -35,10 +35,10 @@ states and Washington, DC: [`output/local_rags_rss.csv`](output/local_rags_rss.c
 
 | outlet | state | county | feed_url | discovery_method | freshness | covered_outlet_count | selection_status |
 | --- | --- | --- | --- | --- | --- | ---: | --- |
-| Alaska Native News | AK | Kenai Peninsula Borough | [feed](https://alaska-native-news.com/feed/) | autodiscovery | active | 1 | automatic |
-| Peninsula Clarion | AK | Kenai Peninsula Borough | [feed](https://www.peninsulaclarion.com/feed/) | common_path | active | 2 | automatic_shared_feed |
-| Hartselle Enquirer | AL | Morgan County | [feed](https://www.hartselleenquirer.com/feed/) | common_path | active | 1 | manual_canonical |
-| Daily Home | AL | Talladega County | [feed](https://www.annistonstar.com/search/?f=rss&t=article&c=the_daily_home&l=50&s=start_time&sd=desc) | source_supplied | active | 2 | automatic_shared_feed |
+| Alaska Native News | AK | Kenai Peninsula Borough | <a href="https://alaska-native-news.com/feed/" target="_blank" rel="noopener noreferrer">https://alaska-native-news.com/feed/</a> | autodiscovery | active | 1 | automatic |
+| Peninsula Clarion | AK | Kenai Peninsula Borough | <a href="https://www.peninsulaclarion.com/feed/" target="_blank" rel="noopener noreferrer">https://www.peninsulaclarion.com/feed/</a> | common_path | active | 2 | automatic_shared_feed |
+| Hartselle Enquirer | AL | Morgan County | <a href="https://www.hartselleenquirer.com/feed/" target="_blank" rel="noopener noreferrer">https://www.hartselleenquirer.com/feed/</a> | common_path | active | 1 | manual_canonical |
+| Daily Home | AL | Talladega County | <a href="https://www.annistonstar.com/search/?f=rss&t=article&c=the_daily_home&l=50&s=start_time&sd=desc" target="_blank" rel="noopener noreferrer">https://www.annistonstar.com/search/?f=rss&t=article&c=the_daily_home&l=50&s=start_time&sd=desc</a> | source_supplied | active | 2 | automatic_shared_feed |
 
 Each row also carries `homepage`, `feed_title`, `latest_item_at`, `checked_at`,
 upstream record IDs, and alias/coverage fields for reconciled outlets.
