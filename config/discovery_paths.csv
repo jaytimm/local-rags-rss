@@ -1,0 +1,7 @@
+path_id,path,mode,platform,priority,enabled,notes
+root_feed,/feed/,common,wordpress,1,TRUE,Common WordPress RSS endpoint
+root_rss_xml,/rss.xml,common,generic,2,TRUE,Common RSS endpoint
+root_rss,/rss,common,generic,3,TRUE,Common RSS endpoint
+root_index_xml,/index.xml,common,generic,4,TRUE,Common RSS or Atom endpoint
+root_atom_xml,/atom.xml,common,generic,5,TRUE,Common Atom endpoint
+arc_rss,/arc/outboundfeeds/rss/,cms,arc,6,TRUE,Common Arc XP RSS endpoint

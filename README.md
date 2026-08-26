@@ -1,0 +1,146 @@
+# Local Rags RSS
+
+A reproducible national directory of **live, publisher-owned RSS and Atom
+feeds** for US local and state newspapers. "Rags" means newspapers. This is not
+a retrieval-augmented-generation project, and it is not a republication of
+3DLNews article data.
+
+The only published product is [`output/local_rags_rss.csv`](output/local_rags_rss.csv):
+one row per selected unique feed URL, covering all 50 states and Washington, DC
+(**1,612 feeds** as of the 2026-08-26 national run).
+
+## Upstream: 3DLNews
+
+The outlet backbone and initial feed seeds come from **3DLNews**, an
+MIT-licensed US local media resource:
+
+> Ariyarathne, G., & Nwala, A. C. (2024). *3DLNews: A Three-decade Dataset of US
+> Local News Articles*. arXiv:2408.04716.
+> <https://arxiv.org/abs/2408.04716>
+> Resource: <https://github.com/wm-newslab/3DLNews>
+
+3DLNews is a **retrospective article corpus**: nearly one million local-news
+URLs (with HTML) spanning 1996–2024, collected by scraping Google and Twitter
+(X) search results for more than 14,000 local newspapers, TV, and radio
+stations. The release also includes media-organization metadata. Among those
+fields are RSS arrays that this project treats only as **unverified candidates**.
+
+In the paper, RSS appears mainly as contrast (NELA-Local collected articles
+from feeds). 3DLNews itself is not a maintained directory of live publisher
+feeds.
+
+## Why this exists
+
+Article snapshots and live feed directories serve different jobs.
+
+| | 3DLNews | Local Rags RSS |
+| --- | --- | --- |
+| Primary object | Historical article URLs (+ HTML) | Live RSS/Atom feed URLs |
+| Time orientation | Retrospective (1996–2024) | Current and refreshable |
+| Media scope in paper | Newspapers, TV, radio | Newspapers only |
+| Feed URLs | Metadata seeds, not the product | The product |
+| Validation | Article/link filtering for news | Live HTTP + feed usability checks |
+| Identity work | Media org registry for collection | Outlet reconciliation + durable overrides |
+| Typical use | Study past local coverage | Ongoing ingestion of local news |
+
+Researchers who need a historical sample of local coverage should use 3DLNews.
+Tools that need **working feeds today** need URLs that still resolve, parse as
+feeds, map cleanly to outlets, and can be rechecked when they rot.
+
+## What this project adds
+
+Starting from 3DLNews newspaper records, Local Rags RSS builds a separate data
+product:
+
+1. **Live validation** of supplied RSS/Atom candidates
+2. **Homepage discovery** when supplied feeds are missing or unusable (HTML
+   autodiscovery and common RSS paths)
+3. **Validation of discovered candidates** before inclusion
+4. **Reconciliation** of duplicate or variant outlet records
+5. **Canonical selection** among multiple usable feeds (including legitimate
+   section or edition feeds)
+6. **Rejection** of comment feeds, irrelevant mappings, and duplicate canonical
+   URLs
+7. **Auditable overrides** for ambiguous identities (`config/feed_overrides.csv`)
+8. **Resumable national runs** so interrupted checks do not start over
+
+Other public directories were assessed and did not justify a second ingestion
+system. Values in `3dl_source_lists` describe provenance *inside* 3DLNews; they
+do not mean those directories were independently crawled here.
+
+### National run (2026-08-26)
+
+- 9,439 3DL newspaper records ingested
+- 4,639 supplied feed candidates checked (4,378 unique URLs)
+- 8,823 publisher homepages checked where supplied feeds were absent or unusable
+- 1,596 additional usable feeds found by discovery
+- 7,738 reconciled publication identities
+- **1,612 selected unique feeds** → `output/local_rags_rss.csv`
+
+Most selected feeds were found or confirmed on the live web rather than taken
+at face value from the upstream seed.
+
+## Credit
+
+Cite 3DLNews for the upstream media resource and article dataset. Credit Local
+Rags RSS for the validated live-feed directory, discovery and reconciliation
+pipeline, override judgments, and released CSV. The published table is
+**derived work**, not a raw extract.
+
+## Build
+
+```sh
+Rscript scripts/run-stage1.R
+Rscript scripts/run-3dl-feeds.R --cores=4 --timeout=12 --batch-size=25
+Rscript scripts/build-canonical.R
+```
+
+- `run-stage1.R` — download and normalize 3DL newspaper records and supplied
+  feed URLs
+- `run-3dl-feeds.R` — validate supplied feeds; discover and validate replacements
+  from publisher homepages (checkpointed; `--max-age-days=30` rechecks older
+  results; omit to reuse every cached result)
+- `build-canonical.R` — reconcile outlets, apply overrides, write the national
+  CSV
+
+Outlet aliases and shared-feed coverage stay on the selected feed row rather
+than duplicating retrieval.
+
+## Manual review
+
+Ambiguous mappings remain in `data-intermediate/reconciliation_review.csv` and
+are not silently promoted. Refresh triage evidence (feed titles, recent item
+titles, homepage metadata; no article bodies):
+
+```sh
+Rscript scripts/collect-review-evidence.R --cores=4 --timeout=10 --batch-size=25
+```
+
+Optional structured LLM review (`ellmer`; reads `OPENAI_API_KEY` from the
+environment; never writes the key to project files):
+
+```sh
+Rscript scripts/run-llm-review.R --limit=5
+Rscript scripts/run-llm-review.R
+Rscript scripts/apply-llm-approvals.R   # only after inspecting high-confidence approvals
+Rscript scripts/build-canonical.R
+```
+
+Recommendations are triage only. Durable decisions belong in
+`config/feed_overrides.csv`.
+
+## Layout
+
+```text
+config/             3DL source, RSS discovery paths, reviewed overrides
+R/                  ingestion, validation, discovery, reconciliation, review
+scripts/            executable pipeline and review stages
+tests/              executable checks
+data-raw/           downloaded 3DL snapshot (ignored)
+data-intermediate/  checkpoints, audits, and review tables (ignored)
+output/              one published nationwide CSV
+```
+
+Maintainer handoff, unresolved review queue, retention rules, standalone-repo
+checklist, and `textpress` integration notes: [`PROJECT.md`](PROJECT.md).
+Offline copy of the 3DLNews paper: [`2408.04716v1.pdf`](2408.04716v1.pdf).

@@ -1,0 +1,2 @@
+source_id,role,name,url,format,license,status,priority,notes
+3dlnews,outlet_and_feed_seed,3DLNews US media resource,https://raw.githubusercontent.com/wm-newslab/3DLNews/main/resources/usa_2016_2024_pu5e.json.gz,json.gz,MIT,ready,1,"Filter to newspaper records; preserve supplied RSS arrays as unverified candidates"
