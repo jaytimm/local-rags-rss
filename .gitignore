@@ -1,9 +1,8 @@
 .Rproj.user
 .Rhistory
 _targets/
-data-raw/*
+data-raw/
 data-intermediate/*
 output/*
-!data-raw/.gitkeep
 !data-intermediate/.gitkeep
 !output/local_rags_rss.csv
