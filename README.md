@@ -1,14 +1,15 @@
 # Local Rags RSS
 
 Local Rags RSS is a derived resource built on existing national local-media
-datasets. It does not attempt to create a new inventory of US newspapers from
-scratch.
+datasets.
 
-The outlet backbone comes from **3DLNews**, which itself extends the **Local
-Memory Project** registry of local newspapers, television stations, and radio
-stations. We reuse that existing work — including outlet names, websites,
-geography, and supplied RSS metadata — as the starting point for this
-directory.
+The outlet backbone comes from **[3DLNews](https://github.com/wm-newslab/3DLNews)**,
+which itself extends the **[Local Memory Project](https://doi.org/10.1109/JCDL.2017.7991576)**
+registry of local newspapers, television stations, and radio stations. We reuse
+that existing work — including outlet names, websites, geography, and supplied
+RSS metadata — as the starting point for this directory. The prior resources
+provide the registry and feed metadata; this project curates and operationalizes
+that inherited material.
 
 Our contribution is downstream: we check those inherited feed candidates
 against the live web, discover current feeds when the supplied ones fail,
@@ -34,10 +35,10 @@ states and Washington, DC: [`output/local_rags_rss.csv`](output/local_rags_rss.c
 
 | outlet | state | county | feed_url | discovery_method | freshness | covered_outlet_count | selection_status |
 | --- | --- | --- | --- | --- | --- | ---: | --- |
-| Alaska Native News | AK | Kenai Peninsula Borough | `https://alaska-native-news.com/feed/` | autodiscovery | active | 1 | automatic |
-| Peninsula Clarion | AK | Kenai Peninsula Borough | `https://www.peninsulaclarion.com/feed/` | common_path | active | 2 | automatic_shared_feed |
-| Hartselle Enquirer | AL | Morgan County | `https://www.hartselleenquirer.com/feed/` | common_path | active | 1 | manual_canonical |
-| Daily Home | AL | Talladega County | `https://www.annistonstar.com/search/?f=rss&t=article&c=the_daily_home&l=50&s=start_time&sd=desc` | source_supplied | active | 2 | automatic_shared_feed |
+| Alaska Native News | AK | Kenai Peninsula Borough | [feed](https://alaska-native-news.com/feed/) | autodiscovery | active | 1 | automatic |
+| Peninsula Clarion | AK | Kenai Peninsula Borough | [feed](https://www.peninsulaclarion.com/feed/) | common_path | active | 2 | automatic_shared_feed |
+| Hartselle Enquirer | AL | Morgan County | [feed](https://www.hartselleenquirer.com/feed/) | common_path | active | 1 | manual_canonical |
+| Daily Home | AL | Talladega County | [feed](https://www.annistonstar.com/search/?f=rss&t=article&c=the_daily_home&l=50&s=start_time&sd=desc) | source_supplied | active | 2 | automatic_shared_feed |
 
 Each row also carries `homepage`, `feed_title`, `latest_item_at`, `checked_at`,
 upstream record IDs, and alias/coverage fields for reconciled outlets.
@@ -55,8 +56,8 @@ originally built to help communities collect stories from nearby publishers:
 > <https://doi.org/10.1109/JCDL.2017.7991576>
 
 LMP assembled a nationwide registry of local newspapers, TV, and radio outlets
-with websites, geo-coordinates, and RSS metadata — the lineage this feed directory
-eventually inherits.
+with websites, geo-coordinates, and RSS metadata. Those outlet and feed records
+form part of the inherited source material for this directory.
 
 ### 3DLNews
 
@@ -71,8 +72,10 @@ MIT-licensed US local media resource built from an extended LMP registry:
 3DLNews is a **retrospective article corpus**: nearly one million local-news
 URLs (with HTML) spanning 1996–2024, collected by scraping Google and Twitter
 (X) search results for more than 14,000 local newspapers, TV, and radio
-stations. The release also includes media-organization metadata. Among those
-fields are RSS arrays that this project treats only as **unverified candidates**.
+stations. The release also includes media-organization metadata, including RSS
+arrays that supply initial candidates for this project. Here, those inherited
+URLs are curated through live validation, discovery, identity reconciliation,
+and canonical selection.
 
 In the paper, RSS appears mainly as contrast (NELA-Local collected articles
 from feeds). 3DLNews itself is not a maintained directory of live publisher
