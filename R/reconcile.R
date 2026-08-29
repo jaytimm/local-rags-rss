@@ -427,6 +427,7 @@ select_canonical_feeds <- function(reconciled_outlets, audit) {
 
 build_canonical_resource <- function(outlets, homepage_checks, supplied,
                                      discovered, overrides = NULL) {
+  outlets <- apply_geography_overrides(outlets)
   reconciled <- reconcile_outlets(outlets, homepage_checks)
   audit <- assemble_feed_audit(reconciled$map, supplied, discovered)
   audit <- apply_feed_overrides(audit, overrides)
@@ -437,6 +438,9 @@ build_canonical_resource <- function(outlets, homepage_checks, supplied,
 format_public_canonical <- function(canonical) {
   canonical <- data.table::copy(canonical)
   canonical[, source_id := "3dlnews"]
+  canonical[, fips := normalize_fips(fips)]
+  canonical <- add_census_regions(canonical)
+  canonical <- add_rucc(canonical)
   data.table::setnames(
     canonical,
     c("canonical_feed_url", "source_lists"),
@@ -444,7 +448,9 @@ format_public_canonical <- function(canonical) {
   )
   public_columns <- c(
     "source_id", "outlet_id", "outlet", "outlet_aliases", "state",
-    "state_abbr", "county", "fips", "homepage", "feed_url", "feed_type",
+    "state_abbr", "census_region", "census_division", "county", "fips",
+    "rucc_2023", "metro_status",
+    "homepage", "feed_url", "feed_type",
     "feed_title", "discovery_method", "freshness", "latest_item_at",
     "checked_at", "source_record_ids", "3dl_source_lists",
     "covered_outlet_count", "covered_outlets", "selection_status"

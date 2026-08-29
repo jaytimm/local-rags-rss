@@ -4,7 +4,9 @@ bad <- validate_feeds(c("not-a-url", "https://example.invalid/feed"), timeout = 
 stopifnot(
   nrow(bad) == 2L,
   identical(bad$validation_status[[1L]], "invalid_url"),
-  identical(bad$validation_status[[2L]], "request_error")
+  identical(bad$validation_status[[2L]], "request_error"),
+  !is.na(bad$error[[1L]]),
+  !is.na(bad$error[[2L]])
 )
 
 empty <- discover_feeds(character())

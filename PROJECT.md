@@ -11,12 +11,12 @@ acquisition pipeline.
 
 ## Output schema note
 
-`output/local_rags_rss.csv` is one row per selected unique feed URL. Its 21
-fields retain source provenance, canonical outlet identity, aliases and
-geography, publisher homepage, feed type and title, discovery method, freshness
-and check dates, covered outlets, and selection status. A feed shared by
-several reconciled outlets is represented once, with coverage retained in the
-row.
+`output/local_rags_rss.csv` is one row per selected unique feed URL. Its 25
+fields retain source provenance, canonical outlet identity, aliases, state
+region and division, county geography, 2023 Rural-Urban Continuum Code and metro
+status, publisher homepage, feed type and title, discovery method, freshness and
+check dates, covered outlets, and selection status. A feed shared by several
+reconciled outlets is represented once, with coverage retained in the row.
 
 Directories assessed and dropped during development (50states,
 Wikipedia-derived lists, USNPL, w3newspapers) did not justify a second
@@ -209,7 +209,7 @@ versioned release asset is a cleaner boundary.
 
 1. download the selected `local_rags_rss.csv` release;
 2. verify its recorded SHA-256 checksum;
-3. validate the expected 21-column schema and unique `feed_url` key;
+3. validate the expected 25-column schema and unique `feed_url` key;
 4. save a package data object such as `local_rags_rss`; and
 5. document the source release and snapshot date.
 
@@ -222,18 +222,26 @@ time.
 ## Future maintenance: feed rot
 
 The existing full flow can refresh cached validations with
-`--max-age-days`, but it is heavier than necessary for routine maintenance. A
-separate rot-check command is recommended but has not yet been implemented. It
-should:
+`--max-age-days`, but it is heavier than necessary for routine maintenance.
+`scripts/check-feed-rot.R` provides a separate rot-check command. It:
 
-1. read the 1,612 currently published feed URLs;
-2. validate only those URLs;
-3. record HTTP status, usability, freshness, latest item date, and check time;
-4. preserve previous observations so transient failures are distinguishable
+1. reads the currently published feed URLs;
+2. validates only those URLs;
+3. records HTTP status, usability, freshness, latest item date, and check time;
+4. preserves previous observations so transient failures are distinguishable
    from persistent rot; and
-5. send persistently failing feeds back through homepage discovery.
+5. sends persistently failing feeds back through homepage discovery and records
+   usable replacement candidates without changing the canonical resource.
 
 This lightweight check can run periodically. A less frequent full 3DL refresh
 can then discover upstream additions, removals, and renamed outlets. Keeping
 routine rot monitoring separate from full source reconciliation will make
 maintenance faster, cheaper, and easier to understand.
+
+```sh
+Rscript scripts/check-feed-rot.R --cores=4 --persistent-after=2
+```
+
+The observation history and latest, persistent-failure, and replacement tables
+are written under `data-intermediate/`. A single failure remains visible but is
+not treated as persistent by default.

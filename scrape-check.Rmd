@@ -1,0 +1,347 @@
+---
+title: "Scrape check: RSS -> article text"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    code_folding: hide
+params:
+  cores: 4
+  articles_per_feed: 3
+  force_refresh: false
+  corpus_dir: null
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+invisible(lapply(list.files("R", pattern = "[.]R$", full.names = TRUE), source))
+library(data.table)
+```
+
+This runs the published feed catalog through `textpress::fetch_rss()` to
+pull recent article URLs, then `textpress::read_urls()` to attempt a scrape
+of each one. The point is to see which outlets actually let us pull article
+text off their RSS items, and which come back empty (paywall, bot-blocked,
+JS-rendered, etc.).
+
+Each step below is a pair of chunks: a "live" chunk that does the real work
+and is only evaluated when `force_refresh: true`, and a "load" chunk that
+reads the same result back from `cache_dir` and is evaluated otherwise. By
+default nothing touches the network — re-knitting just reads back the last
+corpus. Point `corpus_dir` at an earlier dated run directory to inspect that
+corpus instead of today's.
+
+```{r load-catalog}
+catalog <- fread("output/local_rags_rss.csv", colClasses = "character")
+cache_dir <- if (!is.null(params$corpus_dir)) {
+  params$corpus_dir
+} else {
+  file.path("data-intermediate/scrape-check", format(Sys.Date()))
+}
+dir.create(cache_dir, recursive = TRUE, showWarnings = FALSE)
+items_cache <- file.path(cache_dir, "rss_items.csv")
+scrape_cache <- file.path(cache_dir, "scrape_meta.csv")
+full_meta_cache <- file.path(cache_dir, "scrape_meta_full.csv")
+full_text_cache <- file.path(cache_dir, "scrape_text_full.csv")
+
+nrow(catalog)
+```
+
+## Fetch RSS items
+
+One `fetch_rss()` call across all feeds; parallelized internally via
+`cores`.
+
+```{r fetch-items-live, eval=params$force_refresh}
+items <- textpress::fetch_rss(catalog$feed_url, cores = params$cores)
+fwrite(items, items_cache)
+```
+
+```{r fetch-items-load, eval=!params$force_refresh}
+items <- fread(items_cache)
+```
+
+```{r fetch-items-summary}
+no_items <- setdiff(catalog$feed_url, unique(items$feed_url))
+
+data.table(
+  metric = c("feeds checked", "feeds with 0 items", "articles found"),
+  value = c(nrow(catalog), length(no_items), nrow(items))
+)
+```
+
+## Sample articles per feed
+
+Scraping every item from every feed is unnecessary to answer "does this
+outlet let us in" — a handful per feed is enough. `fetch_rss()` returns
+items newest-first, so this takes the most recent `articles_per_feed`.
+
+```{r sample-items}
+setorder(items, feed_url, -published_at, na.last = TRUE)
+sampled <- items[, .SD[seq_len(min(.N, params$articles_per_feed))], by = feed_url]
+nrow(sampled)
+```
+
+
+## Scrape sampled articles
+
+One `read_urls()` call across the sampled URLs; also parallelized
+internally via `cores`.
+
+```{r read-urls-live, eval=params$force_refresh}
+scraped <- textpress::read_urls(sampled, cores = params$cores)
+node_counts <- scraped$text[, .(node_count = .N), by = doc_id]
+scrape_meta <- merge(scraped$meta, node_counts, by = "doc_id", all.x = TRUE)
+scrape_meta[is.na(node_count), node_count := 0L]
+scrape_meta[, scraped_ok := node_count > 0L]
+fwrite(scrape_meta, scrape_cache)
+```
+
+```{r read-urls-load, eval=!params$force_refresh}
+scrape_meta <- fread(scrape_cache)
+```
+
+## Full scrape
+
+Every article `fetch_rss` pulled, no per-feed sampling. Cached under
+`cache_dir`; set `force_refresh: true` (or point `corpus_dir` elsewhere) to
+redo the run instead of reading the prior corpus back in.
+
+```{r read-urls-full-live, eval=params$force_refresh}
+scraped_full <- textpress::read_urls(items, cores = params$cores)
+node_counts_full <- scraped_full$text[, .(node_count = .N), by = doc_id]
+scrape_meta_full <- merge(scraped_full$meta, node_counts_full, by = "doc_id", all.x = TRUE)
+scrape_meta_full[is.na(node_count), node_count := 0L]
+scrape_meta_full[, scraped_ok := node_count > 0L]
+scrape_text_full <- scraped_full$text
+fwrite(scrape_meta_full, full_meta_cache)
+fwrite(scrape_text_full, full_text_cache)
+```
+
+```{r read-urls-full-load, eval=!params$force_refresh}
+scrape_meta_full <- fread(full_meta_cache)
+scrape_text_full <- fread(full_text_cache)
+```
+
+```{r read-urls-full-summary}
+nrow(scrape_meta_full)
+```
+
+## Content flags
+
+Binary flags per scraped article, from `R/content-flags.R`: `flag_syndicated`
+(explicit wire-service credit — AP, Reuters, AFP, "contributed to this
+report"), `flag_faith` (church/faith/religion language), `flag_paywalled`
+(subscribe/sign-in/paywall teaser language — catches cases where the scrape
+"succeeded" but only pulled a paywall stub).
+
+```{r content-flags}
+flags <- add_content_flags(scrape_text_full)
+flags <- merge(flags, scrape_meta_full[, .(doc_id, feed_url)], by = "doc_id", all.x = TRUE)
+flags <- merge(
+  flags, catalog[, .(feed_url, outlet, state, census_region)],
+  by = "feed_url", all.x = TRUE
+)
+fwrite(flags, file.path(cache_dir, "content_flags.csv"))
+nrow(flags)
+```
+
+### Counts
+
+```{r flag-counts}
+flags[, .(
+  n_articles = .N,
+  syndicated = sum(flag_syndicated),
+  faith = sum(flag_faith),
+  paywalled = sum(flag_paywalled)
+)]
+```
+
+```{r flag-counts-by-region}
+flags[, .(
+  n_articles = .N,
+  syndicated = sum(flag_syndicated),
+  faith = sum(flag_faith),
+  paywalled = sum(flag_paywalled)
+), by = census_region][order(-n_articles)]
+```
+
+```{r flag-counts-by-outlet}
+by_outlet <- flags[, .(
+  n_articles = .N,
+  syndicated = sum(flag_syndicated),
+  faith = sum(flag_faith),
+  paywalled = sum(flag_paywalled)
+), by = .(feed_url, outlet, state)]
+setorder(by_outlet, -n_articles)
+DT::datatable(by_outlet, rownames = FALSE, filter = "top")
+```
+
+
+## Per-feed scrape rate
+
+```{r feed-summary}
+feed_summary <- scrape_meta_full[, .(
+  n_scraped = .N,
+  n_scraped_ok = sum(scraped_ok),
+  scrape_rate = round(mean(scraped_ok), 2)
+), by = feed_url]
+
+feed_summary <- merge(
+  feed_summary,
+  catalog[, .(feed_url, outlet, state, census_region)],
+  by = "feed_url", all.x = TRUE
+)
+
+no_items_dt <- data.table(feed_url = no_items)
+no_items_dt <- merge(
+  no_items_dt, catalog[, .(feed_url, outlet, state, census_region)],
+  by = "feed_url", all.x = TRUE
+)
+no_items_dt[, `:=`(n_scraped = 0L, n_scraped_ok = 0L, scrape_rate = NA_real_)]
+
+feed_summary <- rbindlist(list(feed_summary, no_items_dt), use.names = TRUE, fill = TRUE)
+setorder(feed_summary, scrape_rate, na.last = FALSE)
+
+fwrite(feed_summary, file.path(cache_dir, "feed_summary.csv"))
+
+DT::datatable(feed_summary, rownames = FALSE, filter = "top")
+```
+
+## Overview
+
+```{r overview}
+feed_summary[, status := fcase(
+  is.na(scrape_rate), "no_rss_items",
+  scrape_rate == 0, "blocked_or_empty",
+  scrape_rate < 1, "partial",
+  default = "full"
+)]
+
+feed_summary[, .N, by = status][order(-N)]
+```
+
+```{r by-region}
+feed_summary[, .(
+  feeds = .N,
+  scrapable = sum(status %in% c("partial", "full"))
+), by = census_region][order(-feeds)]
+```
+
+## Feeds that don't let us in
+
+Zero-rate feeds with at least one item fetched (i.e. the feed itself is
+alive, but every article came back empty — likely paywalled, bot-blocked,
+or JS-rendered). These are candidates for `config/feed_overrides.csv`
+review if the goal is "must yield article text," not just "must be a
+valid feed."
+
+```{r blocked}
+blocked <- feed_summary[status == "blocked_or_empty"]
+DT::datatable(blocked, rownames = FALSE)
+```
+
+## Sanity check: raw 3DL supplied feed hit rate
+
+Everything above starts from `output/local_rags_rss.csv` — the canonical
+resource, after homepage discovery, reconciliation, and overrides. This
+section instead re-validates 3DL's *supplied* feed URLs directly from
+`data-intermediate/feed_candidates.csv` (the stage-1 output: every RSS URL
+3DL shipped per outlet, before any of this project's own discovery or
+dedup logic touches them). The point is an independent read on "how many of
+3DL's own feed URLs actually work right now," to check the pipeline's
+reported hit rate against a fresh, from-scratch call.
+
+```{r raw-3dl-candidates}
+candidates_path <- "data-intermediate/feed_candidates.csv"
+stopifnot(
+  "Run scripts/run-stage1.R first to produce feed_candidates.csv" =
+    file.exists(candidates_path)
+)
+raw_candidates <- fread(candidates_path, colClasses = "character")
+raw_urls <- unique(raw_candidates$feed_url)
+
+data.table(
+  metric = c("outlets with a supplied feed", "supplied feed rows", "unique URLs"),
+  value = c(
+    uniqueN(raw_candidates$source_record_id),
+    nrow(raw_candidates),
+    length(raw_urls)
+  )
+)
+```
+
+```{r raw-3dl-validate-live, eval=params$force_refresh}
+raw_cache <- file.path(cache_dir, "raw_3dl_validation.csv")
+raw_validation <- validate_feeds(raw_urls, timeout = 12, cores = params$cores)
+fwrite(raw_validation, raw_cache)
+```
+
+```{r raw-3dl-validate-load, eval=!params$force_refresh}
+raw_cache <- file.path(cache_dir, "raw_3dl_validation.csv")
+raw_validation <- fread(raw_cache)
+```
+
+```{r raw-3dl-validate-summary}
+raw_validation[, usable := feed_is_usable(raw_validation)]
+
+data.table(
+  metric = c("checked", "valid", "usable (valid + fresh)"),
+  value = c(
+    nrow(raw_validation),
+    sum(raw_validation$validation_status == "valid"),
+    sum(raw_validation$usable)
+  ),
+  rate = round(c(
+    1,
+    sum(raw_validation$validation_status == "valid"),
+    sum(raw_validation$usable)
+  ) / nrow(raw_validation), 3)
+)
+```
+
+```{r raw-3dl-status-breakdown}
+raw_validation[, .N, by = validation_status][order(-N)]
+```
+
+Why the failures fail — HTTP status for `http_error`, and a sample of the
+raw error text for the others:
+
+```{r raw-3dl-failure-detail}
+raw_validation[validation_status == "http_error", .N, by = http_status][order(-N)]
+
+raw_validation[
+  validation_status %in% c("request_error", "parse_error", "not_feed"),
+  .(example_error = error[1L], n = .N),
+  by = validation_status
+]
+```
+
+Reproducibility check: does a fresh, from-scratch validation of the raw
+supplied URLs land near what `scripts/run-3dl-feeds.R` already recorded in
+`data-intermediate/supplied_feed_validation.csv`? A close match means the
+low hit rate is real, not a bug in this notebook or in that script.
+
+```{r raw-3dl-compare}
+existing_path <- "data-intermediate/supplied_feed_validation.csv"
+if (file.exists(existing_path)) {
+  existing <- fread(existing_path, colClasses = "character")
+  n_existing <- uniqueN(existing$feed_url)
+  n_existing_valid <- sum(existing$validation_status == "valid")
+  n_raw_valid <- sum(raw_validation$validation_status == "valid")
+
+  data.table(
+    source = c(
+      "this chunk (fresh check, just now)",
+      "data-intermediate/supplied_feed_validation.csv (pipeline run)"
+    ),
+    n_checked = c(length(raw_urls), n_existing),
+    n_valid = c(n_raw_valid, n_existing_valid),
+    valid_rate = round(
+      c(n_raw_valid, n_existing_valid) / c(length(raw_urls), n_existing), 3
+    )
+  )
+} else {
+  message("No prior pipeline validation ledger found to compare against.")
+}
+```

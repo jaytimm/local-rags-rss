@@ -52,10 +52,10 @@ validate_feed <- function(feed_url, timeout = 12) {
     elapsed_seconds = NA_real_
   )
 
-  finish <- function(status, error = NA_character_) {
+  finish <- function(status, error_message = NA_character_) {
     result[, `:=`(
       validation_status = status,
-      error = error,
+      error = error_message,
       elapsed_seconds = as.numeric(difftime(Sys.time(), started, units = "secs"))
     )]
     result

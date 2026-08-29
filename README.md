@@ -22,26 +22,40 @@ resolve a place, identify the local publications that cover it, retrieve
 current feed items, and pass them to downstream search, mapping, or LLM/RAG
 systems.
 
-The initial release contains **1,612 validated feed URLs** covering all 50
+The current resource contains **1,610 validated feed URLs** covering all 50
 states and Washington, DC: [`output/local_rags_rss.csv`](output/local_rags_rss.csv).
 
 ## Output
 
-21 columns: `source_id`, `outlet_id`, `outlet`, `outlet_aliases`, `state`,
-`state_abbr`, `county`, `fips`, `homepage`, `feed_url`, `feed_type`,
+25 columns: `source_id`, `outlet_id`, `outlet`, `outlet_aliases`, `state`,
+`state_abbr`, `census_region`, `census_division`, `county`, `fips`,
+`rucc_2023`, `metro_status`, `homepage`, `feed_url`, `feed_type`,
 `feed_title`, `discovery_method`, `freshness`, `latest_item_at`, `checked_at`,
 `source_record_ids`, `3dl_source_lists`, `covered_outlet_count`,
 `covered_outlets`, `selection_status`.
 
-| outlet | state | county | feed_url | discovery_method | freshness | covered_outlet_count | selection_status |
-| --- | --- | --- | --- | --- | --- | ---: | --- |
-| Alaska Native News | AK | Kenai Peninsula Borough | <a href="https://alaska-native-news.com/feed/" target="_blank" rel="noopener noreferrer">https://alaska-native-news.com/feed/</a> | autodiscovery | active | 1 | automatic |
-| Peninsula Clarion | AK | Kenai Peninsula Borough | <a href="https://www.peninsulaclarion.com/feed/" target="_blank" rel="noopener noreferrer">https://www.peninsulaclarion.com/feed/</a> | common_path | active | 2 | automatic_shared_feed |
-| Hartselle Enquirer | AL | Morgan County | <a href="https://www.hartselleenquirer.com/feed/" target="_blank" rel="noopener noreferrer">https://www.hartselleenquirer.com/feed/</a> | common_path | active | 1 | manual_canonical |
-| Daily Home | AL | Talladega County | <a href="https://www.annistonstar.com/search/?f=rss&t=article&c=the_daily_home&l=50&s=start_time&sd=desc" target="_blank" rel="noopener noreferrer">https://www.annistonstar.com/search/?f=rss&t=article&c=the_daily_home&l=50&s=start_time&sd=desc</a> | source_supplied | active | 2 | automatic_shared_feed |
+| outlet | state | region | division | county | feed_url | discovery_method | freshness | covered_outlet_count | selection_status |
+| --- | --- | --- | --- | --- | --- | --- | --- | ---: | --- |
+| Alaska Native News | AK | West | Pacific | Kenai Peninsula Borough | <a href="https://alaska-native-news.com/feed/" target="_blank" rel="noopener noreferrer">https://alaska-native-news.com/feed/</a> | autodiscovery | active | 1 | automatic |
+| Peninsula Clarion | AK | West | Pacific | Kenai Peninsula Borough | <a href="https://www.peninsulaclarion.com/feed/" target="_blank" rel="noopener noreferrer">https://www.peninsulaclarion.com/feed/</a> | common_path | active | 2 | automatic_shared_feed |
+| Daily Home | AL | South | South Atlantic | Talladega County | <a href="https://www.annistonstar.com/search/?f=rss&t=article&c=the_daily_home&l=50&s=start_time&sd=desc" target="_blank" rel="noopener noreferrer">https://www.annistonstar.com/search/?f=rss&t=article&c=the_daily_home&l=50&s=start_time&sd=desc</a> | source_supplied | active | 2 | automatic_shared_feed |
 
 Each row also carries `homepage`, `feed_title`, `latest_item_at`, `checked_at`,
 upstream record IDs, and alias/coverage fields for reconciled outlets.
+
+`census_region` and `census_division` follow the [US Census Bureau regions and
+divisions](https://www2.census.gov/geo/pdfs/maps-data/maps/reference/us_regdiv.pdf).
+They are state-level classifications inherited by each county record.
+
+`rucc_2023` and `metro_status` come from the USDA 2023 Rural-Urban Continuum
+Codes. They join by county FIPS outside Connecticut. Because the 2023 codes use
+Connecticut's nine planning regions instead of its eight historical counties,
+Connecticut outlets are matched to a planning region by their source location.
+
+County gaps inherited from the source registry are resolved through the
+auditable `config/geography_overrides.csv` table. Each correction is keyed to
+an upstream source record and retains its supporting URL, rationale, and review
+date. Geography overrides are applied before outlet reconciliation.
 
 ## Upstream
 
@@ -147,6 +161,8 @@ Rscript scripts/build-canonical.R
   results; omit to reuse every cached result)
 - `build-canonical.R` — reconcile outlets, apply overrides, write the national
   CSV
+- `check-feed-rot.R` — recheck the published feeds, retain observation history,
+  and rediscover candidates after repeated failures
 
 Outlet aliases and shared-feed coverage stay on the selected feed row rather
 than duplicating retrieval.
