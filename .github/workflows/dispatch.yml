@@ -2,8 +2,9 @@ name: Collect items and publish Data Center Dispatch
 
 on:
   schedule:
-    # Mondays at 14:00 UTC: collect every week; publish an issue every other week
-    - cron: "0 14 * * 1"
+    # Mondays at 12:00 UTC: collect every week; build an issue every other week.
+    # The blog's 13:00 UTC workflow copies site/data-center-dispatch/ into the site.
+    - cron: "0 12 * * 1"
   workflow_dispatch:
     inputs:
       force_issue:
@@ -23,11 +24,10 @@ jobs:
       - name: Checkout local-rags-rss
         uses: actions/checkout@v4
 
-      - name: Checkout blog
+      - name: Checkout blog (read-only, for the post template)
         uses: actions/checkout@v4
         with:
           repository: jaytimm/blog
-          token: ${{ secrets.BLOG_PUSH_TOKEN }}
           path: blog
 
       - name: Setup R
@@ -71,21 +71,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add output/items dispatch/issues
+          git add output/items dispatch/issues site
           if ! git diff --cached --quiet; then
             git commit -m "Dispatch: items snapshot $(date -u +%Y-%m-%d)"
-            git pull --rebase
-            git push
-          fi
-
-      - name: Publish issue to blog
-        working-directory: blog
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add packages/data-center-dispatch
-          if ! git diff --cached --quiet; then
-            git commit -m "Update Dispatch: data centers ($(date -u +%Y-%m-%d))"
             git pull --rebase
             git push
           fi

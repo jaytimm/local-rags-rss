@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Center Dispatch</title>
+  <link href="data:application/xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHJzcyB2ZXJzaW9uPSIyLjAiIHhtbG5zOmF0b209Imh0dHA6Ly93d3cudzMub3JnLzIwMDUvQXRvbSI+CiAgPGNoYW5uZWw+CiAgICA8dGl0bGU+SmFzb24gVGltbTwvdGl0bGU+CiAgICA8bGluaz5odHRwczovL2p0aW1tLm5ldC88L2xpbms+CiAgICA8YXRvbTpsaW5rIGhyZWY9Imh0dHBzOi8vanRpbW0ubmV0L2ZlZWQueG1sIiByZWw9InNlbGYiIHR5cGU9ImFwcGxpY2F0aW9uL3Jzcyt4bWwiIC8+CiAgICA8ZGVzY3JpcHRpb24+Tm90ZXMgYW5kIGFwcGxpZWQgd29yayBpbiBkYXRhIHNjaWVuY2UsIE5MUCwgTExNcywgYW5kIEFtZXJpY2FuIHBvbGl0aWNzLjwvZGVzY3JpcHRpb24+CiAgICA8bGFuZ3VhZ2U+ZW4tdXM8L2xhbmd1YWdlPgogICAgPGxhc3RCdWlsZERhdGU+VGh1LCAyNCBEZWMgMjAyNiAxOTozNjowNyBHTVQ8L2xhc3RCdWlsZERhdGU+CiAgICA8aXRlbT4KICAgICAgPHRpdGxlPlNlYXJjaGluZyBMb2NhbCBOZXdzIFdpdGhvdXQgYSBTZWFyY2ggRW5naW5lPC90aXRsZT4KICAgICAgPGxpbms+aHR0cHM6Ly9qdGltbS5uZXQvcG9zdHMvMjAyNi0wOC0yNy1zZWFyY2hpbmctbG9jYWwtbmV3cy13aXRob3V0LWEtc2VhcmNoLWVuZ2luZS5odG1sPC9saW5rPgogICAgICA8Z3VpZCBpc1Blcm1hTGluaz0idHJ1ZSI+aHR0cHM6Ly9qdGltbS5uZXQvcG9zdHMvMjAyNi0wOC0yNy1zZWFyY2hpbmctbG9jYWwtbmV3cy13aXRob3V0LWEtc2VhcmNoLWVuZ2luZS5odG1sPC9ndWlkPgogICAgICA8cHViRGF0ZT5UaHUsIDI0IERlYyAyMDI2IDAwOjAwOjAwIEdNVDwvcHViRGF0ZT4KICAgICAgPGNhdGVnb3J5PndvcmtmbG93PC9jYXRlZ29yeT4KICAgICAgPGRlc2NyaXB0aW9uPkJ1aWxkIGFuZCBzZWFyY2ggYSBuYXRpb25hbCBsb2NhbC1uZXdzIGNvcnB1cyBpbiBSIHdpdGggdGV4dHByZXNz4oCUY29tYmluaW5nIHZhbGlkYXRlZCBSU1MgZmVlZHMsIGdlb2dyYXBoaWMgbWV0YWRhdGEsIEJNMjUgcmV0cmlldmFsLCBhbmQgYSBzbWFsbCBSQUcgZXhhbXBsZS48L2Rlc2NyaXB0aW9uPgogICAgPC9pdGVtPgogICAgPGl0ZW0+CiAgICAgIDx0aXRsZT5MTE1zLCBDb250ZXh0LCBhbmQgQmlvbWVkaWNhbCBSZWxhdGlvbnM8L3RpdGxlPgogICAgICA8bGluaz5odHRwczovL2p0aW1tLm5ldC9wb3N0cy8yMDI2LTExLTI4LWxsbS1iaW9tZWRpY2FsLXJlbGF0aW9ucy5odG1sPC9saW5rPgogICAgICA8Z3VpZCBpc1Blcm1hTGluaz0idHJ1ZSI+aHR0cHM6Ly9qdGltbS5uZXQvcG9zdHMvMjAyNi0xMS0yOC1sbG0tYmlvbWVkaWNhbC1yZWxhdGlvbnMuaHRtbDwvZ3VpZD4KICAgICAgPHB1YkRhdGU+U2F0LCAyOCBOb3YgMjAyNiAwMDowMDowMCBHTVQ8L3B1YkRhdGU+CiAgICAgIDxjYXRlZ29yeT5hbmFseXNpczwvY2F0ZWdvcnk+CiAgICAgIDxkZXNjcmlwdGlvbj5BIHNlbnRlbmNlLWxldmVsIHJlbGF0aW9uIGJlbmNobWFyayBidWlsdCBmcm9tIExTRDYwMCB0ZXN0cyBjb250ZXh0IHdpbmRvd3MsIGVudGl0eSBtYXNraW5nLCBhbmQgdGhlIHBvdGVudGlhbCB1dGlsaXR5IG9mIGV4cGxpY2l0IG5lZ2F0aXZlIHBhaXJzIGZvciBiaW9tZWRpY2FsIGV4dHJhY3Rpb24gcGlwZWxpbmVzLjwvZGVzY3JpcHRpb24+CiAgICA8L2l0ZW0+CiAgICA8aXRlbT4KICAgICAgPHRpdGxlPlJlYnVpbGRpbmcgTmV3IE1leGljb+KAmXMgUG9wdWxhdGlvbiBTY29yZWJvYXJkPC90aXRsZT4KICAgICAgPGxpbms+aHR0cHM6Ly9qdGltbS5uZXQvcG9zdHMvMjAyNi0xMC0xNS1iZW5jaG1hcmtpbmctbmV3LW1leGljby1wb3B1bGF0aW9uLmh0bWw8L2xpbms+CiAgICAgIDxndWlkIGlzUGVybWFMaW5rPSJ0cnVlIj5odHRwczovL2p0aW1tLm5ldC9wb3N0cy8yMDI2LTEwLTE1LWJlbmNobWFya2luZy1uZXctbWV4aWNvLXBvcHVsYXRpb24uaHRtbDwvZ3VpZD4KICAgICAgPHB1YkRhdGU+VGh1LCAxNSBPY3QgMjAyNiAwMDowMDowMCBHTVQ8L3B1YkRhdGU+CiAgICAgIDxjYXRlZ29yeT5hbmFseXNpczwvY2F0ZWdvcnk+CiAgICAgIDxkZXNjcmlwdGlvbj5BIHJlcHJvZHVjaWJsZSByZWJ1aWxkIG9mIHRoZSBBbGJ1cXVlcnF1ZSBKb3VybmFs4oCZcyBwb3B1bGF0aW9uIG1lYXN1cmVzIHVzaW5nIHB1YmxpYyBDZW5zdXMsIElSUywgQ0RDLCBhbmQgTkNFUyBkYXRhLjwvZGVzY3JpcHRpb24+CiAgICA8L2l0ZW0+CiAgICA8aXRlbT4KICAgICAgPHRpdGxlPkdlbiBYIGFuZCB0aGUgU2VuYXRlJ3MgU3RhbGxlZCBIYW5kb2ZmPC90aXRsZT4KICAgICAgPGxpbms+aHR0cHM6Ly9qdGltbS5uZXQvcG9zdHMvMjAyNi0xMC0wMS1zZW5hdGUtZ2VuZXJhdGlvbmFsLWhhbmRvZmYuaHRtbDwvbGluaz4KICAgICAgPGd1aWQgaXNQZXJtYUxpbms9InRydWUiPmh0dHBzOi8vanRpbW0ubmV0L3Bvc3RzLzIwMjYtMTAtMDEtc2VuYXRlLWdlbmVyYXRpb25hbC1oYW5kb2ZmLmh0bWw8L2d1aWQ+CiAgICAgIDxwdWJEYXRlPlRodSwgMDEgT2N0IDIwMjYgMDA6MDA6MDAgR01UPC9wdWJEYXRlPgogICAgICA8Y2F0ZWdvcnk+YW5hbHlzaXM8L2NhdGVnb3J5PgogICAgICA8ZGVzY3JpcHRpb24+TGluaW5nIHVwIGEgY2VudHVyeSBvZiBTZW5hdGUgZ2VuZXJhdGlvbnMgYnkgYWdlIHNob3dzIEJvb21lcnMgcm9zZSBvbiBzY2hlZHVsZSBidXQgZGVjbGluZWQgbGF0ZSwgbW9zdGx5IGJlY2F1c2UgdGhleSBrZXB0IGFycml2aW5nLCBsZWF2aW5nIEdlbiBYIHdpdGggYSBzbWFsbGVyIHNoYXJlIHRoYW4gYW55IGdlbmVyYXRpb24gYmVmb3JlIGl0LjwvZGVzY3JpcHRpb24+CiAgICA8L2l0ZW0+CiAgICA8aXRlbT4KICAgICAgPHRpdGxlPkEgRGVjYWRlIG9mIE1ham9yaXR5LU1pbm9yaXR5IENvdW50aWVzPC90aXRsZT4KICAgICAgPGxpbms+aHR0cHM6Ly9qdGltbS5uZXQvcG9zdHMvMjAyNi0wOC0xOC1kZWNhZGUtb2YtbWFqb3JpdHktbWlub3JpdHktY291bnRpZXMuaHRtbDwvbGluaz4KICAgICAgPGd1aWQgaXNQZXJtYUxpbms9InRydWUiPmh0dHBzOi8vanRpbW0ubmV0L3Bvc3RzLzIwMjYtMDgtMTgtZGVjYWRlLW9mLW1ham9yaXR5LW1pbm9yaXR5LWNvdW50aWVzLmh0bWw8L2d1aWQ+CiAgICAgIDxwdWJEYXRlPlR1ZSwgMTggQXVnIDIwMjYgMDA6MDA6MDAgR01UPC9wdWJEYXRlPgogICAgICA8Y2F0ZWdvcnk+YW5hbHlzaXM8L2NhdGVnb3J5PgogICAgICA8ZGVzY3JpcHRpb24+QSBjb3VudHktbGV2ZWwgbG9vayBhdCBob3cgdGhlIGdlb2dyYXBoeSBhbmQgY29tcG9zaXRpb24gb2YgbWFqb3JpdHktbWlub3JpdHkgQW1lcmljYSBjaGFuZ2VkIGJldHdlZW4gMjAxNCBhbmQgMjAyNC48L2Rlc2NyaXB0aW9uPgogICAgPC9pdGVtPgogICAgPGl0ZW0+CiAgICAgIDx0aXRsZT5Db3VudHkgUHJlc2lkZW50aWFsIFZvdGluZyBQYXR0ZXJuczogMjAxNiwgMjAyMCwgYW5kIDIwMjQ8L3RpdGxlPgogICAgICA8bGluaz5odHRwczovL2p0aW1tLm5ldC9wb3N0cy8yMDI2LTAzLTIzLWNvdW50eS12b3RpbmctcGF0dGVybnMtMjAxNi0yMDI0Lmh0bWw8L2xpbms+CiAgICAgIDxndWlkIGlzUGVybWFMaW5rPSJ0cnVlIj5odHRwczovL2p0aW1tLm5ldC9wb3N0cy8yMDI2LTAzLTIzLWNvdW50eS12b3RpbmctcGF0dGVybnMtMjAxNi0yMDI0Lmh0bWw8L2d1aWQ+CiAgICAgIDxwdWJEYXRlPk1vbiwgMjMgTWFyIDIwMjYgMDA6MDA6MDAgR01UPC9wdWJEYXRlPgogICAgICA8Y2F0ZWdvcnk+YW5hbHlzaXM8L2NhdGVnb3J5PgogICAgICA8ZGVzY3JpcHRpb24+TWFwcyBhbmQgY29tcGFyaXNvbnMgb2YgY291bnR5IHByZXNpZGVudGlhbCByZXR1cm5zIGFjcm9zcyB0aHJlZSBlbGVjdGlvbnMsIGVtcGhhc2l6aW5nIHdoZXJlIHBhcnRpc2FuIG1vdmVtZW50IGRpZOKAlGFuZCBkaWQgbm904oCUb2NjdXIuPC9kZXNjcmlwdGlvbj4KICAgIDwvaXRlbT4KICAgIDxpdGVtPgogICAgICA8dGl0bGU+Q29tcGV0aXRpb24gYW5kIFJlcHJlc2VudGF0aW9uIGluIE5ldyBNZXhpY2/igJlzIFN0YXRlIEhvdXNlPC90aXRsZT4KICAgICAgPGxpbms+aHR0cHM6Ly9qdGltbS5uZXQvcG9zdHMvMjAyNi0wMS0wNi1jb21wZXRpdGlvbi1hbmQtcmVwcmVzZW50YXRpb24tbm0tc3RhdGUtbGVnaXNsYXR1cmUuaHRtbDwvbGluaz4KICAgICAgPGd1aWQgaXNQZXJtYUxpbms9InRydWUiPmh0dHBzOi8vanRpbW0ubmV0L3Bvc3RzLzIwMjYtMDEtMDYtY29tcGV0aXRpb24tYW5kLXJlcHJlc2VudGF0aW9uLW5tLXN0YXRlLWxlZ2lzbGF0dXJlLmh0bWw8L2d1aWQ+CiAgICAgIDxwdWJEYXRlPlR1ZSwgMDYgSmFuIDIwMjYgMDA6MDA6MDAgR01UPC9wdWJEYXRlPgogICAgICA8Y2F0ZWdvcnk+YW5hbHlzaXM8L2NhdGVnb3J5PgogICAgICA8ZGVzY3JpcHRpb24+QW4gZXhhbWluYXRpb24gb2YgZWxlY3RvcmFsIGNvbXBldGl0aW9uLCB1bmNvbnRlc3RlZCByYWNlcywgYW5kIHJlcHJlc2VudGF0aW9uIGFjcm9zcyBOZXcgTWV4aWNvIEhvdXNlIGRpc3RyaWN0cy48L2Rlc2NyaXB0aW9uPgogICAgPC9pdGVtPgogICAgPGl0ZW0+CiAgICAgIDx0aXRsZT5SYW5rZWQgQ2hvaWNlIFZvdGluZyBpbiB0aGUgMjAyNSBTYW50YSBGZSBNYXlvcmFsIFJhY2U8L3RpdGxlPgogICAgICA8bGluaz5odHRwczovL2p0aW1tLm5ldC9wb3N0cy8yMDI1LTEyLTE0LXJhbmstY2hvaWNlLXZvdGluZy1zZi5odG1sPC9saW5rPgogICAgICA8Z3VpZCBpc1Blcm1hTGluaz0idHJ1ZSI+aHR0cHM6Ly9qdGltbS5uZXQvcG9zdHMvMjAyNS0xMi0xNC1yYW5rLWNob2ljZS12b3Rpbmctc2YuaHRtbDwvZ3VpZD4KICAgICAgPHB1YkRhdGU+U3VuLCAxNCBEZWMgMjAyNSAwMDowMDowMCBHTVQ8L3B1YkRhdGU+CiAgICAgIDxjYXRlZ29yeT5hbmFseXNpczwvY2F0ZWdvcnk+CiAgICAgIDxkZXNjcmlwdGlvbj5BIHJvdW5kLWJ5LXJvdW5kIGFjY291bnQgb2YgdGhlIG1heW9yYWwgY291bnQgYW5kIHRoZSBzZWNvbmQtY2hvaWNlIHRyYW5zZmVycyB0aGF0IGRldGVybWluZWQgdGhlIHJlc3VsdC48L2Rlc2NyaXB0aW9uPgogICAgPC9pdGVtPgogICAgPGl0ZW0+CiAgICAgIDx0aXRsZT5OZXcgTWV4aWNvIFJlZGlzdHJpY3Rpbmc6IEV4cGxvcmluZyBTdGF0ZSBTZW5hdGUgTWFwczwvdGl0bGU+CiAgICAgIDxsaW5rPmh0dHBzOi8vanRpbW0ubmV0L3Bvc3RzLzIwMjUtMTEtMjgtbmV3LW1leGljby1yZWRpc3RyaWN0aW5nLXN0YXRlLXNlbmF0ZS5odG1sPC9saW5rPgogICAgICA8Z3VpZCBpc1Blcm1hTGluaz0idHJ1ZSI+aHR0cHM6Ly9qdGltbS5uZXQvcG9zdHMvMjAyNS0xMS0yOC1uZXctbWV4aWNvLXJlZGlzdHJpY3Rpbmctc3RhdGUtc2VuYXRlLmh0bWw8L2d1aWQ+CiAgICAgIDxwdWJEYXRlPkZyaSwgMjggTm92IDIwMjUgMDA6MDA6MDAgR01UPC9wdWJEYXRlPgogICAgICA8Y2F0ZWdvcnk+YW5hbHlzaXM8L2NhdGVnb3J5PgogICAgICA8ZGVzY3JpcHRpb24+QSBjb21wYXJpc29uIG9mIE5ldyBNZXhpY2/igJlzIGVuYWN0ZWQgU3RhdGUgU2VuYXRlIG1hcCB3aXRoIHNpbXVsYXRlZCBhbHRlcm5hdGl2ZXMgYW5kIHRoZWlyIHBhcnRpc2FuIGltcGxpY2F0aW9ucy48L2Rlc2NyaXB0aW9uPgogICAgPC9pdGVtPgogICAgPGl0ZW0+CiAgICAgIDx0aXRsZT5JZGVhbCBQb2ludCBFc3RpbWF0aW9uIGluIHRoZSBOZXcgTWV4aWNvIEhvdXNlOiBBIFctTk9NSU5BVEUgQW5hbHlzaXM8L3RpdGxlPgogICAgICA8bGluaz5odHRwczovL2p0aW1tLm5ldC9wb3N0cy8yMDI1LTEwLTAxLXdub21pbmF0ZS1ubS1ob3VzZS5odG1sPC9saW5rPgogICAgICA8Z3VpZCBpc1Blcm1hTGluaz0idHJ1ZSI+aHR0cHM6Ly9qdGltbS5uZXQvcG9zdHMvMjAyNS0xMC0wMS13bm9taW5hdGUtbm0taG91c2UuaHRtbDwvZ3VpZD4KICAgICAgPHB1YkRhdGU+V2VkLCAwMSBPY3QgMjAyNSAwMDowMDowMCBHTVQ8L3B1YkRhdGU+CiAgICAgIDxjYXRlZ29yeT5hbmFseXNpczwvY2F0ZWdvcnk+CiAgICAgIDxkZXNjcmlwdGlvbj5Sb2xsLWNhbGwgdm90ZXMgcGxhY2UgTmV3IE1leGljbyByZXByZXNlbnRhdGl2ZXMgb24gYW4gZXN0aW1hdGVkIGlkZW9sb2dpY2FsIGRpbWVuc2lvbiBhbmQgcmV2ZWFsIHRoZSBjaGFtYmVy4oCZcyBpbnRlcm5hbCBzdHJ1Y3R1cmUuPC9kZXNjcmlwdGlvbj4KICAgIDwvaXRlbT4KICAgIDxpdGVtPgogICAgICA8dGl0bGU+V29ya2luZyB3aXRoIEFDUyBEYXRhIFByb2ZpbGUgVGFibGVzPC90aXRsZT4KICAgICAgPGxpbms+aHR0cHM6Ly9qdGltbS5uZXQvcG9zdHMvMjAyNS0wOC0xMC13b3JraW5nLXdpdGgtYWNzLWRhdGEtcHJvZmlsZS10YWJsZXMuaHRtbDwvbGluaz4KICAgICAgPGd1aWQgaXNQZXJtYUxpbms9InRydWUiPmh0dHBzOi8vanRpbW0ubmV0L3Bvc3RzLzIwMjUtMDgtMTAtd29ya2luZy13aXRoLWFjcy1kYXRhLXByb2ZpbGUtdGFibGVzLmh0bWw8L2d1aWQ+CiAgICAgIDxwdWJEYXRlPlN1biwgMTAgQXVnIDIwMjUgMDA6MDA6MDAgR01UPC9wdWJEYXRlPgogICAgICA8Y2F0ZWdvcnk+dHV0b3JpYWw8L2NhdGVnb3J5PgogICAgICA8ZGVzY3JpcHRpb24+QSBwcmFjdGljYWwgZ3VpZGUgdG8gZmluZGluZywgcmV0cmlldmluZywgYW5kIHJlc2hhcGluZyBBbWVyaWNhbiBDb21tdW5pdHkgU3VydmV5IHByb2ZpbGUgZGF0YSBpbiBSLjwvZGVzY3JpcHRpb24+CiAgICA8L2l0ZW0+CiAgICA8aXRlbT4KICAgICAgPHRpdGxlPlR3byBEZWNhZGVzIG9mIE5ldyBNZXhpY28gRWxlY3RvcmFsIFBvbGl0aWNzPC90aXRsZT4KICAgICAgPGxpbms+aHR0cHM6Ly9qdGltbS5uZXQvcG9zdHMvMjAyNS0wNy0yMy1uZXctbWV4aWNvLWVsZWN0b3JhbC1wb2xpdGljcy5odG1sPC9saW5rPgogICAgICA8Z3VpZCBpc1Blcm1hTGluaz0idHJ1ZSI+aHR0cHM6Ly9qdGltbS5uZXQvcG9zdHMvMjAyNS0wNy0yMy1uZXctbWV4aWNvLWVsZWN0b3JhbC1wb2xpdGljcy5odG1sPC9ndWlkPgogICAgICA8cHViRGF0ZT5XZWQsIDIzIEp1bCAyMDI1IDAwOjAwOjAwIEdNVDwvcHViRGF0ZT4KICAgICAgPGNhdGVnb3J5PmFuYWx5c2lzPC9jYXRlZ29yeT4KICAgICAgPGRlc2NyaXB0aW9uPkxvbmctcnVuIHRyZW5kcyBpbiBOZXcgTWV4aWNvIHZvdGluZywgdHVybm91dCwgcGFydHkgY29tcGV0aXRpb24sIGFuZCBnZW9ncmFwaGljIGFsaWdubWVudCBmcm9tIDIwMDQgdGhyb3VnaCAyMDI0LjwvZGVzY3JpcHRpb24+CiAgICA8L2l0ZW0+CiAgPC9jaGFubmVsPgo8L3Jzcz4K" rel="alternate" type="application/rss+xml" title="Jason Timm RSS">
+    
+  <script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+  <style type="text/css">* {
+box-sizing: border-box;
+}
+body {
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 16px;
+line-height: 1.7;
+color: #222;
+background-color: #fff;
+margin: 0;
+padding: 0;
+}
+.container {
+max-width: 740px;
+width: 100%;
+margin-left: auto;
+margin-right: auto;
+padding-left: 20px;
+padding-right: 20px;
+}
+
+.site-header {
+border-bottom: 1px solid #e0e0e0;
+padding: 18px 0;
+margin-bottom: 40px;
+}
+.site-nav {
+display: flex;
+align-items: center;
+}
+.site-nav a {
+color: #222;
+text-decoration: none;
+margin-right: 20px;
+font-size: 15px;
+font-weight: 500;
+}
+.site-nav a:hover {
+color: #000;
+text-decoration: underline;
+}
+.site-nav a:last-child {
+margin-left: auto;
+margin-right: 0;
+}
+
+.site-main {
+padding-bottom: 60px;
+}
+
+.post-header {
+margin-bottom: 28px;
+}
+.post-title {
+font-size: 26px;
+font-weight: 600;
+color: #111;
+margin: 0 0 8px 0;
+line-height: 1.3;
+}
+.post-date {
+color: #888;
+font-size: 14px;
+}
+.post-content,
+.content {
+line-height: 1.75;
+}
+
+h1, h2, h3, h4, h5, h6 {
+font-weight: 600;
+color: #111;
+margin-top: 2em;
+margin-bottom: 0.5em;
+line-height: 1.3;
+}
+h1 { font-size: 26px; }
+h2 { font-size: 22px; }
+h3 { font-size: 19px; }
+h4 { font-size: 17px; }
+h5 { font-size: 16px; }
+h6 { font-size: 15px; }
+p {
+margin-bottom: 1.1em;
+}
+a {
+color: #0969da;
+text-decoration: none;
+}
+a:hover,
+a:focus {
+text-decoration: underline;
+}
+
+code {
+font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+font-size: 13px;
+background-color: #f4f4f4;
+border-radius: 3px;
+padding: 1px 5px;
+}
+
+pre {
+background-color: #f6f8fa;
+border: 1px solid #e1e4e8;
+border-radius: 5px;
+padding: 14px 16px;
+margin-bottom: 1.5em;
+overflow-x: auto;
+max-height: 480px;
+overflow-y: auto;
+font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+font-size: 13px;
+line-height: 1.5;
+}
+pre code {
+background-color: transparent;
+border: none;
+padding: 0;
+font-size: inherit;
+}
+
+.fu { color: #6f42c1; }
+.st { color: #032f62; }
+.co { color: #6a737d; font-style: italic; }
+.dv { color: #005cc5; }
+.at { color: #e36209; }
+.cn { color: #005cc5; }
+.kw { color: #d73a49; font-weight: bold; }
+.ot { color: #d73a49; }
+.sc { color: #005cc5; }
+.cf { color: #d73a49; font-weight: bold; }
+.dt { color: #d73a49; }
+.ch { color: #032f62; }
+.fl { color: #005cc5; }
+.im { color: #6f42c1; }
+.in { color: #6a737d; }
+.pp { color: #6a737d; }
+.re { color: #032f62; }
+.ss { color: #032f62; }
+.va { color: #e36209; }
+.vs { color: #032f62; }
+.wa { color: #6a737d; font-style: italic; }
+
+table {
+border-collapse: collapse;
+width: 100%;
+margin-bottom: 1.5em;
+font-size: 15px;
+}
+th, td {
+border: 1px solid #ddd;
+padding: 7px 12px;
+text-align: left;
+}
+th {
+background-color: #f8f8f8;
+font-weight: 600;
+}
+.datatables {
+margin: 1.25em 0 1.75em 0;
+}
+
+.tagline {
+color: #888;
+font-size: 17px;
+margin: 0 0 1.5em 0;
+}
+.section-label {
+font-size: 13px;
+font-weight: 600;
+text-transform: uppercase;
+letter-spacing: 0.08em;
+color: #888;
+margin: 0 0 1em 0;
+}
+
+.filters {
+display: flex;
+flex-wrap: wrap;
+gap: 7px;
+margin: 0 0 18px;
+}
+.filter {
+padding: 4px 9px;
+border: 1px solid #ddd;
+border-radius: 3px;
+color: #666;
+background: #fff;
+font: inherit;
+font-size: 13px;
+cursor: pointer;
+}
+.filter:hover,
+.filter:focus {
+border-color: #aaa;
+color: #222;
+}
+.filter.active {
+border-color: #0969da;
+color: #0969da;
+background: #f6f9fd;
+}
+.entry {
+display: grid;
+grid-template-columns: 105px minmax(0, 1fr);
+gap: 18px;
+padding: 17px 0 19px;
+border-bottom: 1px solid #e8e8e8;
+}
+.entry:first-of-type {
+border-top: 1px solid #e8e8e8;
+}
+.entry.hidden {
+display: none;
+}
+.entry-meta {
+padding-top: 2px;
+color: #888;
+font-size: 13px;
+line-height: 1.5;
+}
+.entry-type {
+display: block;
+color: #666;
+font-size: 11px;
+font-weight: 600;
+letter-spacing: 0.07em;
+text-transform: uppercase;
+}
+.entry-title {
+font-size: 17px;
+font-weight: 500;
+line-height: 1.4;
+}
+.entry-description {
+margin: 4px 0 0;
+color: #555;
+font-size: 15px;
+line-height: 1.55;
+}
+hr {
+border: none;
+border-top: 1px solid #e0e0e0;
+margin: 2em 0;
+}
+
+blockquote {
+margin: 0 0 1.2em 0;
+padding: 0 0 0 16px;
+border-left: 3px solid #ccc;
+color: #555;
+font-style: italic;
+}
+blockquote p:last-child {
+margin-bottom: 0;
+}
+
+.post-intro {
+margin: 1.5rem 0;
+padding: 1.25rem 1.5rem;
+background: #eef4f3;
+border-left: 4px solid #5ba3a0;
+border-radius: 4px;
+}
+.post-intro p:last-child {
+margin-bottom: 0;
+}
+
+.post-summary {
+margin: 1.5rem 0;
+padding: 1.25rem 1.5rem;
+background: #f6f2eb;
+border-left: 4px solid #a78b64;
+border-radius: 4px;
+}
+.post-summary p:last-child {
+margin-bottom: 0;
+}
+
+.llm-response {
+margin: 1.5rem 0;
+padding: 1.25rem 1.5rem;
+background: #f3f5f2;
+border-left: 4px solid #708A81;
+border-radius: 4px;
+}
+.llm-response-label {
+margin-bottom: 0.75rem;
+color: #53665f;
+font-size: 0.8rem;
+font-weight: 700;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+
+img {
+max-width: 100%;
+height: auto;
+margin: 16px 0;
+}
+
+ul, ol {
+margin-bottom: 1em;
+padding-left: 22px;
+}
+li {
+margin-bottom: 4px;
+}
+
+.site-footer {
+border-top: 1px solid #e0e0e0;
+padding: 20px 0;
+margin-top: 60px;
+color: #aaa;
+font-size: 13px;
+}
+
+@media (max-width: 600px) {
+body { font-size: 15px; }
+.post-title { font-size: 22px; }
+.entry { grid-template-columns: 1fr; gap: 3px; }
+.entry-type { display: inline; margin-right: 7px; }
+.entry-date { display: inline; }
+pre { max-height: 320px; }
+}
+
+.pkg-nav {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 8px;
+margin: 0 0 1.4rem 0;
+font-size: 14px;
+}
+.pkg-nav a {
+padding: 4px 11px;
+border: 1px solid #ddd;
+border-radius: 3px;
+color: #555;
+text-decoration: none;
+}
+.pkg-nav a:hover {
+border-color: #999;
+color: #111;
+text-decoration: none;
+}
+.pkg-nav a.active {
+background: #222;
+border-color: #222;
+color: #fff;
+}
+.pkg-nav .pkg-meta {
+margin-left: auto;
+color: #777;
+font-size: 13.5px;
+}
+.pkg-nav .pkg-meta a {
+border: none;
+padding: 0 3px;
+color: #0969da;
+}
+.pkg-nav .pkg-meta a:hover {
+text-decoration: underline;
+}
+</style>
+  <script data-goatcounter="https://jason-timm.goatcounter.com/count">// GoatCounter: https://www.goatcounter.com
+// This file is released under the ISC license: https://opensource.org/licenses/ISC
+;(function() {
+	'use strict';
+
+	window.goatcounter = window.goatcounter || {}
+
+	// Load settings from data-goatcounter-settings.
+	var s = document.querySelector('script[data-goatcounter]')
+	if (s && s.dataset.goatcounterSettings) {
+		try         { var set = JSON.parse(s.dataset.goatcounterSettings) }
+		catch (err) { console.error('invalid JSON in data-goatcounter-settings: ' + err) }
+		for (var k in set)
+			if (['no_onload', 'no_events', 'allow_local', 'allow_frame', 'path', 'title', 'referrer', 'event'].indexOf(k) > -1)
+				window.goatcounter[k] = set[k]
+	}
+
+	var enc = encodeURIComponent
+
+	// Get all data we're going to send off to the counter endpoint.
+	window.goatcounter.get_data = function(vars) {
+		vars = vars || {}
+		var data = {
+			p: (vars.path     === undefined ? goatcounter.path     : vars.path),
+			r: (vars.referrer === undefined ? goatcounter.referrer : vars.referrer),
+			t: (vars.title    === undefined ? goatcounter.title    : vars.title),
+			e: !!(vars.event || goatcounter.event),
+			s: window.screen.width,
+			b: is_bot(),
+			q: location.search,
+		}
+
+		var rcb, pcb, tcb  // Save callbacks to apply later.
+		if (typeof(data.r) === 'function') rcb = data.r
+		if (typeof(data.t) === 'function') tcb = data.t
+		if (typeof(data.p) === 'function') pcb = data.p
+
+		if (is_empty(data.r)) data.r = document.referrer
+		if (is_empty(data.t)) data.t = document.title
+		if (is_empty(data.p)) data.p = get_path()
+		if (vars.no_session) data.ns = (typeof(vars.no_session) === 'function' ? vars.no_session(false) : vars.no_session)
+
+		if (rcb) data.r = rcb(data.r)
+		if (tcb) data.t = tcb(data.t)
+		if (pcb) data.p = pcb(data.p)
+		return data
+	}
+
+	// Check if a value is "empty" for the purpose of get_data().
+	var is_empty = function(v) { return v === null || v === undefined || typeof(v) === 'function' }
+
+	// See if this looks like a bot; there is some additional filtering on the
+	// backend, but these properties can't be fetched from there.
+	var is_bot = function() {
+		// Headless browsers are probably a bot.
+		var w = window, d = document
+		if (w.callPhantom || w._phantom || w.phantom)
+			return 150
+		if (w.__nightmare)
+			return 151
+		if (d.__selenium_unwrapped || d.__webdriver_evaluate || d.__driver_evaluate)
+			return 152
+		if (navigator.webdriver)
+			return 153
+		return 0
+	}
+
+	// Object to urlencoded string, starting with a ?.
+	var urlencode = function(obj) {
+		var p = []
+		for (var k in obj)
+			if (obj[k] !== '' && obj[k] !== null && obj[k] !== undefined && obj[k] !== false)
+				p.push(enc(k) + '=' + enc(obj[k]))
+		return '?' + p.join('&')
+	}
+
+	// Show a warning in the console.
+	var warn = function(msg) {
+		if (console && 'warn' in console)
+			console.warn('goatcounter: ' + msg)
+	}
+
+	// Get the endpoint to send requests to.
+	var get_endpoint = function() {
+		var s = document.querySelector('script[data-goatcounter]')
+		return (s && s.dataset.goatcounter) ? s.dataset.goatcounter : goatcounter.endpoint
+	}
+
+	// Get current path.
+	var get_path = function() {
+		var loc = location,
+			c = document.querySelector('link[rel="canonical"][href]')
+		if (c) {  // May be relative or point to different domain.
+			var a = document.createElement('a')
+			a.href = c.href
+			if (a.hostname.replace(/^www\./, '') === location.hostname.replace(/^www\./, ''))
+				loc = a
+		}
+		return (loc.pathname + loc.search) || '/'
+	}
+
+	// Run function after DOM is loaded.
+	var on_load = function(f) {
+		if (document.body === null)
+			document.addEventListener('DOMContentLoaded', function() { f() }, false)
+		else
+			f()
+	}
+
+	// Filter some requests that we (probably) don't want to count.
+	window.goatcounter.filter = function() {
+		if ('visibilityState' in document && document.visibilityState === 'prerender')
+			return 'visibilityState'
+		if (!goatcounter.allow_frame && location !== parent.location)
+			return 'frame'
+		if (!goatcounter.allow_local && location.hostname.match(/(localhost$|^127\.|^10\.|^172\.(1[6-9]|2[0-9]|3[0-1])\.|^192\.168\.|^0\.0\.0\.0$)/))
+			return 'localhost'
+		if (!goatcounter.allow_local && location.protocol === 'file:')
+			return 'localfile'
+		if (localStorage && localStorage.getItem('skipgc') === 't')
+			return 'disabled with #toggle-goatcounter'
+		return false
+	}
+
+	// Get URL to send to GoatCounter.
+	window.goatcounter.url = function(vars) {
+		var data = window.goatcounter.get_data(vars || {})
+		if (data.p === null)  // null from user callback.
+			return
+		data.rnd = Math.random().toString(36).substr(2, 5)  // Browsers don't always listen to Cache-Control.
+
+		var endpoint = get_endpoint()
+		if (!endpoint)
+			return warn('no endpoint found')
+
+		return endpoint + urlencode(data)
+	}
+
+	// Count a hit.
+	window.goatcounter.count = function(vars) {
+		var f = goatcounter.filter()
+		if (f)
+			return warn('not counting because of: ' + f)
+		var url = goatcounter.url(vars)
+		if (!url)
+			return warn('not counting because path callback returned null')
+
+		if (!navigator || !navigator.sendBeacon || !navigator.sendBeacon(url)) {
+			// This mostly fails due to being blocked by CSP; try again with an
+			// image-based fallback.
+			var img = document.createElement('img')
+			img.src = url
+			img.style.position = 'absolute'  // Affect layout less.
+			img.style.bottom = '0px'
+			img.style.width = '1px'
+			img.style.height = '1px'
+			img.loading = 'eager'
+			img.setAttribute('alt', '')
+			img.setAttribute('aria-hidden', 'true')
+
+			var rm = function() { if (img && img.parentNode) img.parentNode.removeChild(img) }
+			img.addEventListener('load', rm, false)
+			document.body.appendChild(img)
+		}
+	}
+
+	// Get a query parameter.
+	window.goatcounter.get_query = function(name) {
+		var s = location.search.substr(1).split('&')
+		for (var i = 0; i < s.length; i++)
+			if (s[i].toLowerCase().indexOf(name.toLowerCase() + '=') === 0)
+				return s[i].substr(name.length + 1)
+	}
+
+	// Track click events.
+	window.goatcounter.bind_events = function() {
+		if (!document.querySelectorAll)  // Just in case someone uses an ancient browser.
+			return
+
+		var send = function(elem) {
+			return function() {
+				goatcounter.count({
+					event:      true,
+					path:       (elem.dataset.goatcounterClick || elem.name || elem.id || ''),
+					title:      (elem.dataset.goatcounterTitle || elem.title || (elem.innerHTML || '').substr(0, 200) || ''),
+					referrer:   (elem.dataset.goatcounterReferrer || elem.dataset.goatcounterReferral || ''),
+					no_session: ['1', 't', 'true'].indexOf((elem.dataset.goatcounterNoSession || '').toLowerCase()) !== -1,
+				})
+			}
+		}
+
+		Array.prototype.slice.call(document.querySelectorAll("*[data-goatcounter-click]")).forEach(function(elem) {
+			if (elem.dataset.goatcounterBound)
+				return
+			var f = send(elem)
+			elem.addEventListener('click', f, false)
+			elem.addEventListener('auxclick', f, false)  // Middle click.
+			elem.dataset.goatcounterBound = 'true'
+		})
+	}
+
+	// Add a "visitor counter" frame or image.
+	window.goatcounter.visit_count = function(opt) {
+		on_load(function() {
+			opt        = opt        || {}
+			opt.type   = opt.type   || 'html'
+			opt.append = opt.append || 'body'
+			opt.path   = opt.path   || get_path()
+			opt.attr   = opt.attr   || {width: '200', height: (opt.no_branding ? '60' : '80')}
+
+			opt.attr['src'] = get_endpoint() + 'er/' + enc(opt.path) + '.' + enc(opt.type) + '?'
+			if (opt.no_branding) opt.attr['src'] += '&no_branding=1'
+			if (opt.style)       opt.attr['src'] += '&style=' + enc(opt.style)
+			if (opt.start)       opt.attr['src'] += '&start=' + enc(opt.start)
+			if (opt.end)         opt.attr['src'] += '&end='   + enc(opt.end)
+
+			var tag = {png: 'img', svg: 'img', html: 'iframe'}[opt.type]
+			if (!tag)
+				return warn('visit_count: unknown type: ' + opt.type)
+
+			if (opt.type === 'html') {
+				opt.attr['frameborder'] = '0'
+				opt.attr['scrolling']   = 'no'
+			}
+
+			var d = document.createElement(tag)
+			for (var k in opt.attr)
+				d.setAttribute(k, opt.attr[k])
+
+			var p = document.querySelector(opt.append)
+			if (!p)
+				return warn('visit_count: element to append to not found: ' + opt.append)
+			p.appendChild(d)
+		})
+	}
+
+	// Make it easy to skip your own views.
+	if (location.hash === '#toggle-goatcounter') {
+		if (localStorage.getItem('skipgc') === 't') {
+			localStorage.removeItem('skipgc', 't')
+			alert('GoatCounter tracking is now ENABLED in this browser.')
+		}
+		else {
+			localStorage.setItem('skipgc', 't')
+			alert('GoatCounter tracking is now DISABLED in this browser until ' + location + ' is loaded again.')
+		}
+	}
+
+	if (!goatcounter.no_onload)
+		on_load(function() {
+			// 1. Page is visible, count request.
+			// 2. Page is not yet visible; wait until it switches to 'visible' and count.
+			// See #487
+			if (!('visibilityState' in document) || document.visibilityState === 'visible')
+				goatcounter.count()
+			else {
+				var f = function(e) {
+					if (document.visibilityState !== 'visible')
+						return
+					document.removeEventListener('visibilitychange', f)
+					goatcounter.count()
+				}
+				document.addEventListener('visibilitychange', f)
+			}
+
+			if (!goatcounter.no_events)
+				goatcounter.bind_events()
+		})
+})();
+</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <nav class="site-nav">
+        <a href="../../index.html">Jason Timm</a>
+        <a href="../../about.html">About</a>
+        <a href="../../packages/index.html">Packages</a>
+        <a href="../../feed.xml">RSS</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+            <article class="post">
+        <header class="post-header">
+          <h1 class="post-title">Data Center Dispatch</h1>
+                    <div class="post-date">Issue 2 — December 26,
+2026</div>
+                  </header>
+        <div class="post-content">
+          <style>
+.dd-panel { padding: 0.9em 1.2em 0.4em; margin: 1.6em 0; border-radius: 4px; border-left: 4px solid; }
+.dd-panel h2 { margin-top: 0.2em; font-size: 1.15em; letter-spacing: 0.02em; }
+.dd-lede { background: #F4F0F8; border-color: #9467bd; padding-bottom: 0.9em; }
+.dd-lede p { margin: 0; }
+.dd-short { background: #FBF3EA; border-color: #D9783F; }
+.dd-short h2 { color: #B35E2C; }
+.dd-watch { background: #EEF4F1; border-color: #4F7A6B; }
+.dd-watch h2 { color: #3E6255; }
+.dd-story { background: #F7F3EE; border-color: #C2956E; }
+.dd-story h2 { color: #8A6542; }
+.dd-story li { margin-bottom: 0.5em; }
+</style>
+          <div class="pkg-nav">
+          <p><a href="../puremoe.html">puremoe</a>
+          <a href="../textpress.html">textpress</a>
+          <a href="../feed-health.html">feed health</a>
+          <a href="index.html" class="active">dispatch: data centers</a>
+          <span class="pkg-meta">No. 2 · 67 stories from 52 outlets ·
+          Dec 11 – Dec 26, 2026</span></p>
+          </div>
+          <p><em>A fortnightly, fully automated roundup of what US local
+          newspapers report about data centers, built from the <a href="../textpress.html">textpress</a> local RSS catalog (<a href="../feed-health.html">feed health</a>). Stories are
+          triaged and written up by an LLM; every claim links to its
+          source. This page is replaced each issue.</em></p>
+          <div class="dd-panel dd-lede">
+          <p><strong>This fortnight.</strong> New York extended its
+          pause on large data centers through 2027, while Ohio lawmakers
+          sent new operating requirements to the governor. Local fights
+          moved into court over which rules apply to a project in
+          Arkansas and where power lines can go in Louisiana.</p>
+          </div>
+          <div id="the-short-version" class="section level2 dd-panel dd-short">
+          <h2>The short version</h2>
+          <ul>
+          <li>New York extended its pause on large-scale data centers
+          through the end of 2027 and added energy, tax and labor
+          restrictions (<a href="https://www.newsday.com/long-island/politics/hochul-data-centers-tq6qxggw">Newsday,
+          Dec 26</a>).</li>
+          <li>Ohio lawmakers sent a bill to the governor that would ban
+          nondisclosure agreements, require data centers to supply their
+          own power and mandate water-use testing (<a href="https://www.galioninquirer.com/2026/12/23/reineke-applauds-property-tax-reform-data-center-regulation/">Galion
+          Inquirer, Dec 23</a>; <a href="https://www.registerherald.com/2026/12/24/creech-supports-legislation-regulating-data-center-development-in-ohio/">Register-Herald,
+          Dec 24</a>).</li>
+          <li>Texas’s comptroller estimated that data center sales tax
+          exemptions will cost the state nearly $6.6 billion in 2027–28,
+          drawing bipartisan support for repeal (<a href="https://fortworthbusiness.com/business/texas-data-centers-to-receive-6-6-billion-in-sales-tax-breaks-over-the-next-two-years/">Fort
+          Worth Business Press, Dec 21</a>).</li>
+          <li>Union, Ohio, imposed a 180-day moratorium that halted
+          Project Flyer and sent a proposed ban to a special-election
+          ballot (<a href="https://www.registerherald.com/2026/12/21/union-places-moratorium-on-data-center/">Register-Herald,
+          Dec 21</a>).</li>
+          <li>Pulaski County, Arkansas, faces an expanded federal
+          lawsuit from AVAIO Digital seeking to exempt its entire
+          project, including future expansions, from new county rules
+          (<a href="https://arktimes.com/arkansas-blog/2026/12/21/avaio-digital-expands-lawsuit-seeking-to-exempt-its-entire-data-center-project-from-county-regulations">Arkansas
+          Times, Dec 21</a>).</li>
+          </ul>
+          </div>
+          <div id="pauses-interim-rules-and-ballots" class="section level2">
+          <h2>Pauses, interim rules and ballots</h2>
+          <p>St. Cloud, Minnesota, adopted a one-year construction
+          moratorium while staff write regulations, but Rapid City,
+          South Dakota, rejected a six-month pause and voted to develop
+          interim rules instead (<a href="https://finance-commerce.com/2026/12/st-cloud-approves-12-month-data-center-construction-ban/">Finance
+          and Commerce, Dec 23</a>; <a href="https://www.mobridgetribune.com/articles/local-south-dakota-governments-debate-data-centers/">Mobridge
+          Tribune, Dec 23</a>). In Rossford, Ohio, the city’s lawyer
+          said the city will draft a ballot resolution for the proposed
+          25-megawatt limit after 494 signatures were certified (<a href="https://www.sent-trib.com/2026/12/16/rossford-legal-counsel-to-prepare-data-center-resolution/">Sentinel
+          Tribune, Dec 17</a>).</p>
+          </div>
+          <div id="who-pays-for-power-and-tax-breaks" class="section level2">
+          <h2>Who pays for power and tax breaks</h2>
+          <p>Ohio utility regulators approved new tariffs for AES and
+          FirstEnergy to protect residential customers from rising data
+          center costs, directing FirstEnergy to require collateral,
+          minimum demand payments and long-term contracts (<a href="https://www.examiner.org/2026/12/24/local-news/h1-ohio-regulators-approve-new-rules-to-protect-consumers-from-data-center-costs-h1/">Bellefontaine
+          Examiner, Dec 24</a>; <a href="https://www.urbanacitizen.com/2026/12/25/ohio-regulators-ok-two-new-data-center-tariffs/">Urbana
+          Daily Citizen, Dec 25</a>). In Texas, grid officials now aim
+          to determine by October how much power a first batch of 208
+          proposed data centers would draw (<a href="https://feeds.texastribune.org/link/16799/17575462/how-many-data-centers-are-coming-to-texas">Texas
+          Tribune, Dec 23</a>).</p>
+          <p>The Texas exemption fight is statewide, but in Morgan
+          County, Ohio, the dispute is over who gets a seat at the
+          table: a school superintendent said her district was left out
+          of months of tax-break talks for Cipher Digital’s planned
+          project (<a href="https://fortworthbusiness.com/business/texas-data-centers-to-receive-6-6-billion-in-sales-tax-breaks-over-the-next-two-years/">Fort
+          Worth Business Press, Dec 21</a>; <a href="https://www.mchnews.com/articles/ff-superintendent-presses-county-commissioners/">Morgan
+          County Herald, Dec 23</a>).</p>
+          </div>
+          <div id="projects-move-ahead-with-reviews-still-open" class="section level2">
+          <h2>Projects move ahead with reviews still open</h2>
+          <p>Maine’s advisory council finalized 50 recommendations,
+          including a call for 100% clean energy, as developers
+          restarted the Jay mill project and filed a state environmental
+          permit application (<a href="https://www.newsday.com/news/nation/maine-group-data-center-recommendations-a09223">Newsday,
+          Dec 26</a>). The proposed $1 billion redevelopment could grow
+          beyond 80 megawatts if the first phase succeeds and Central
+          Maine Power can deliver more electricity (<a href="https://www.sunjournal.com/2026/12/17/jay-data-center-could-expand-beyond-80-megawatts-company-ceo-says/">Livermore
+          Falls Advertiser, Dec 17</a>).</p>
+          <p>In Pine Island Township, Minnesota, Echo Zone paid $12.4
+          million for 237 acres for the possible Google site, which
+          still needs an environmental mitigation plan (<a href="https://finance-commerce.com/2026/12/just-sold-pine-island-land-sells-for-12-4m-for-data-center-site/">Finance
+          and Commerce, Dec 23</a>).</p>
+          </div>
+          <div id="disputes-head-to-court" class="section level2">
+          <h2>Disputes head to court</h2>
+          <p>AVAIO widened its federal case against Pulaski County to
+          seek protection for future expansions as well as the current
+          project (<a href="https://arktimes.com/arkansas-blog/2026/12/21/avaio-digital-expands-lawsuit-seeking-to-exempt-its-entire-data-center-project-from-county-regulations">Arkansas
+          Times, Dec 21</a>). In Louisiana’s Lincoln Parish, Entergy
+          sued 15 landowners to build high-voltage lines for Meta’s
+          Hyperion data center (<a href="https://www.newsday.com/news/nation/ai-data-centers-meta-eminent-domain-energy-n79897">Newsday,
+          Dec 26</a>).</p>
+          </div>
+          <div id="watch" class="section level2 dd-panel dd-watch">
+          <h2>Watch</h2>
+          <ul>
+          <li>Jan. 5 — Clarksville, Arkansas: Public hearing on an air
+          permit for Serverfarm’s emergency diesel generators (<a href="https://www.thegraphic.org/2026/12/22/public-hearing-on-data-center-air-permit-set-for-jan-5/">Johnson
+          County Graphic, Dec 22</a>).</li>
+          <li>Jan. 5 — Woodstock, Maine: Special town meeting on a
+          proposed six-month moratorium (<a href="https://www.sunjournal.com/2026/12/23/woodstock-to-vote-on-data-center-moratorium-in-january/">Bethel
+          Citizen, Dec 23</a>).</li>
+          <li>Jan. 6 (tentative) — Westfield, Massachusetts: Zoning
+          Board of Appeals hearing on a data center permit extension
+          dispute (<a href="https://thereminder.com/local-news/land-court-pauses-servistar-permit-appeal-for-westfield-data-center/">Reminder,
+          Dec 18</a>).</li>
+          <li>Jan. 11 — Dixfield, Maine: Select Board hearing on
+          PowerQuest Solar’s appeal of the town’s permit interpretation
+          (<a href="https://www.sunjournal.com/2026/12/24/solar-company-appeals-dixfield-building-permit-over-plans-for-data-center/">Sun-Journal,
+          Dec 24</a>).</li>
+          </ul>
+          </div>
+          <div id="storylines" class="section level2 dd-panel dd-story">
+          <h2>Storylines</h2>
+          <p><em>Threads with more than one development, most recent
+          first, active in the last 60 days. Carried across
+          issues.</em></p>
+          <ul>
+          <li><strong>Jay, ME: Mill redevelopment</strong> — Pursues
+          state environmental permit amendment (<a href="https://www.sunjournal.com/2026/11/11/jay-data-center-could-create-up-to-1000-construction-jobs-150-permanent-positions-developer-says/">Nov
+          11</a>) → Outlines $1 billion, 80-megawatt proposal (<a href="https://www.sunjournal.com/2026/12/10/1b-jay-data-center-proposal-draws-large-crowd/">Dec
+          11</a>) → Votes to send governor-elect letter supporting
+          project (<a href="https://www.sunjournal.com/2026/12/16/franklin-county-sending-letter-of-support-to-gov-elect-hannah-pingree-for-jay-data-center/">Dec
+          16</a>) → Considers expansion beyond 80 megawatts (<a href="https://www.sunjournal.com/2026/12/17/jay-data-center-could-expand-beyond-80-megawatts-company-ceo-says/">Dec
+          17</a>) → Restarts redevelopment and files state permit
+          application (<a href="https://www.newsday.com/news/nation/maine-group-data-center-recommendations-a09223">Dec
+          26</a>)</li>
+          <li><strong>Maine: Data center recommendations</strong> —
+          Releases 50 draft data center recommendations (<a href="https://www.centralmaine.com/2026/12/24/a-maine-committee-is-proposing-50-recommendations-for-regulating-data-centers-here-are-the-highlights/">Dec
+          24</a>) → Finalizes 50 recommendations including clean energy
+          requirements (<a href="https://www.newsday.com/news/nation/maine-group-data-center-recommendations-a09223">Dec
+          26</a>)</li>
+          <li><strong>Dixfield, ME: PowerQuest permit</strong> —
+          Clarifies that building permit covers only solar (<a href="https://www.sunjournal.com/2026/12/11/dixfield-says-solar-permit-does-not-include-data-center/">Dec
+          11</a>) → Appeals town’s interpretation of building permit (<a href="https://www.sunjournal.com/2026/12/24/solar-company-appeals-dixfield-building-permit-over-plans-for-data-center/">Dec
+          24</a>)</li>
+          <li><strong>Ohio: HB 176</strong> — Draws Richardson’s vote
+          for data center requirements (<a href="https://www.marysvillejt.com/2026/12/18/rep-richardson-votes-regulate-data-centers/">Dec
+          18</a>) → Passes legislature with new data center requirements
+          (<a href="https://www.galioninquirer.com/2026/12/23/reineke-applauds-property-tax-reform-data-center-regulation/">Dec
+          23</a>)</li>
+          <li><strong>Texas: ERCOT power demand review</strong> —
+          Disqualifies 18 of 362 projects (<a href="https://feeds.texastribune.org/link/16799/17575462/how-many-data-centers-are-coming-to-texas">Dec
+          10</a>) → Targets October for first-batch power demand
+          estimates (<a href="https://feeds.texastribune.org/link/16799/17575462/how-many-data-centers-are-coming-to-texas">Dec
+          23</a>)</li>
+          <li><strong>Texas: SB 293</strong> — Estimates $6.6 billion in
+          tax exemptions (<a href="https://fortworthbusiness.com/business/texas-data-centers-to-receive-6-6-billion-in-sales-tax-breaks-over-the-next-two-years/">Dec
+          21</a>) → Draws bipartisan support for repealing exemptions
+          (<a href="https://fortworthbusiness.com/business/texas-data-centers-to-receive-6-6-billion-in-sales-tax-breaks-over-the-next-two-years/">Dec
+          21</a>)</li>
+          <li><strong>Union, OH: 180-day moratorium</strong> — Approves
+          180-day moratorium in 6–1 vote (<a href="https://www.registerherald.com/2026/12/21/union-places-moratorium-on-data-center/">Dec
+          17</a>) → Sends ban question to special election (<a href="https://www.registerherald.com/2026/12/21/union-places-moratorium-on-data-center/">Dec
+          17</a>) → Votes to convene special moratorium meeting (<a href="https://www.registerherald.com/2026/12/21/union-to-hold-special-meeting-to-vote-on-data-center-moratorium/">Dec
+          21</a>)</li>
+          <li><strong>Rapid City, SD: Interim rules</strong> — Rejects
+          six-month moratorium in 3–6–1 vote (<a href="https://www.mobridgetribune.com/articles/local-south-dakota-governments-debate-data-centers/">Dec
+          21</a>) → Votes 9–0–1 to develop interim rules (<a href="https://www.mobridgetribune.com/articles/local-south-dakota-governments-debate-data-centers/">Dec
+          21</a>)</li>
+          <li><strong>Rossford, OH: 25 MW cap</strong> — Certifies
+          referendum capping capacity at 25 megawatts (<a href="https://www.sent-trib.com/2026/12/09/rossford-residents-to-decide-on-data-center-size-in-city-limits/">Dec
+          10</a>) → Announces plans to draft ballot resolution (<a href="https://www.sent-trib.com/2026/12/16/rossford-legal-counsel-to-prepare-data-center-resolution/">Dec
+          17</a>)</li>
+          <li><strong>Pine Island, MN: Project Skyway</strong> — Settles
+          two lawsuits with preconstruction conditions (<a href="https://www.zumbrota.com/articles/pine-island-oronoco/2026/11/03/proposed-pi-data-center-will-undergo-new-environmental">Nov
+          3</a>) → Buys 237 acres for $12.4 million (<a href="https://finance-commerce.com/2026/12/just-sold-pine-island-land-sells-for-12-4m-for-data-center-site/">Dec
+          16</a>)</li>
+          </ul>
+          </div>
+          <hr />
+          <p><em>Generated 2026-12-26 19:46 UTC with gpt-5.4-mini
+          (triage) and gpt-6.2-sol (writing). Some papers are paywalled
+          to the scraper; those items are summarized from headlines and
+          feed descriptions.</em></p>
+        </div>
+      </article>
+          </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Jason Timm</p>
+    </div>
+  </footer>
+</body>
+</html>

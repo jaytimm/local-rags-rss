@@ -3,9 +3,12 @@
 # Pages are knit from blog/packages/ (so the post template's assets resolve),
 # then moved one level down and the template's header links re-pointed.
 
+# Knit from the blog's packages/ folder (for its post template); write the
+# page into this repo's site/ folder. The blog's weekly workflow copies it in.
 blog_packages <- path.expand(Sys.getenv(
   "BLOG_PACKAGES", "~/Dropbox/GitHub/blog/packages"
 ))
+dispatch_out <- Sys.getenv("DISPATCH_OUT", "site/data-center-dispatch")
 
 dispatch_nav <- function(active = "dispatch") {
   sprintf(paste0(
@@ -20,8 +23,8 @@ dispatch_nav <- function(active = "dispatch") {
 }
 
 dispatch_knit <- function(rmd_text, out_name, title, subtitle) {
-  out_dir <- file.path(blog_packages, "data-center-dispatch")
-  dir.create(out_dir, showWarnings = FALSE)
+  out_dir <- dispatch_out
+  dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
   tmp <- file.path(blog_packages, paste0("_", out_name, ".Rmd"))
   on.exit(unlink(tmp), add = TRUE)
   header <- c(
@@ -37,7 +40,7 @@ dispatch_knit <- function(rmd_text, out_name, title, subtitle) {
     "---", ""
   )
   writeLines(c(header, rmd_text), tmp)
-  rmarkdown::render(tmp, quiet = TRUE)
+  rmarkdown::render(tmp, quiet = TRUE, envir = new.env())
   html_tmp <- sub("[.]Rmd$", ".html", tmp)
   html <- readLines(html_tmp, warn = FALSE)
   unlink(html_tmp)
