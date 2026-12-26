@@ -1,0 +1,16 @@
+{
+  "number": 2,
+  "date": "2026-12-26",
+  "label": "Issue 2",
+  "mode": "regular",
+  "coverage": "Dec 11 – Dec 26, 2026",
+  "n_core": 67,
+  "n_outlets": 52,
+  "generated": "2026-12-26 19:46 UTC",
+  "models": {
+    "triage_model": "gpt-5.4-mini",
+    "write_model": "gpt-6.2-sol"
+  },
+  "lede": "New York extended its pause on large data centers through 2027, while Ohio lawmakers sent new operating requirements to the governor. Local fights moved into court over which rules apply to a project in Arkansas and where power lines can go in Louisiana.",
+  "lede_short": "New York extended its pause on large data centers through 2027, while Ohio lawmakers sent new operating requirements to the governor. Local fights moved into court over which rules apply to a project in Arkansas and where power lines can go in Louisiana."
+}

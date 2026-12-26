@@ -1,0 +1,16 @@
+{
+  "number": 1,
+  "date": "2026-12-10",
+  "label": "State of play",
+  "mode": "baseline",
+  "coverage": "Nov 1 – Dec 10, 2026",
+  "n_core": 20,
+  "n_outlets": 16,
+  "generated": "2026-12-26 19:44 UTC",
+  "models": {
+    "triage_model": "gpt-5.4-mini",
+    "write_model": "gpt-6.2-sol"
+  },
+  "lede": "Local governments are taking different approaches to data centers: some are pausing development, while others are moving projects forward with conditions or weighing limits on future sites. The disputes reach beyond zoning, with environmental review, electricity and water use, and tax subsidies all in play.",
+  "lede_short": "Local governments are taking different approaches to data centers: some are pausing development, while others are moving projects forward with conditions or weighing limits on future sites. The disputes reach beyond zoning, with environmental review, electricity and water use, and tax subsidies all in play."
+}

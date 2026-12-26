@@ -1,0 +1,336 @@
+[
+  {
+    "id": "mn-pine-island-project-skyway",
+    "title": "Pine Island, MN: Project Skyway",
+    "place": "Pine Island, MN",
+    "events": [
+      {
+        "date": "2026-11-03",
+        "event": "Settles two lawsuits with preconstruction conditions",
+        "sources": [
+          {
+            "outlet": "Zumbrota News-Record",
+            "url": "https://www.zumbrota.com/articles/pine-island-oronoco/2026/11/03/proposed-pi-data-center-will-undergo-new-environmental"
+          }
+        ]
+      }
+    ],
+    "watch": "Complete additional environmental review, public comment, and a mitigation plan before construction can begin."
+  },
+  {
+    "id": "me-peru-moratorium",
+    "title": "Peru, ME: 180-day moratorium",
+    "place": "Peru, ME",
+    "events": [
+      {
+        "date": "2026-11-03",
+        "event": "Approves 180-day moratorium by 578–182 vote",
+        "sources": [
+          {
+            "outlet": "Rumford Falls Times",
+            "url": "https://www.sunjournal.com/2026/11/03/peru-backs-food-sovereignty-data-center-ballot-questions/"
+          }
+        ]
+      }
+    ],
+    "watch": ""
+  },
+  {
+    "id": "ar-siloam-springs-moratorium",
+    "title": "Siloam Springs, AR: Six-month moratorium",
+    "place": "Siloam Springs, AR",
+    "events": [
+      {
+        "date": "2026-11-03",
+        "event": "Approves six-month data center construction moratorium",
+        "sources": [
+          {
+            "outlet": "Herald Leader",
+            "url": "https://hl.nwaonline.com/news/2026/nov/11/the-siloam-springs-city-board-approves-6-month/"
+          }
+        ]
+      }
+    ],
+    "watch": ""
+  },
+  {
+    "id": "me-jay-mill-data-center",
+    "title": "Jay, ME: Mill redevelopment",
+    "place": "Jay, ME",
+    "events": [
+      {
+        "date": "2026-11-11",
+        "event": "Pursues state environmental permit amendment",
+        "sources": [
+          {
+            "outlet": "Livermore Falls Advertiser",
+            "url": "https://www.sunjournal.com/2026/11/11/jay-data-center-could-create-up-to-1000-construction-jobs-150-permanent-positions-developer-says/"
+          }
+        ]
+      }
+    ],
+    "watch": ""
+  },
+  {
+    "id": "oh-rossford-industrial-rezoning",
+    "title": "Rossford, OH: Heavy industrial rezoning",
+    "place": "Rossford, OH",
+    "events": [
+      {
+        "date": "2026-11-13",
+        "event": "Holds second reading on heavy industrial rezoning",
+        "sources": [
+          {
+            "outlet": "Sentinel Tribune",
+            "url": "https://www.sent-trib.com/2026/11/13/rossford-proposes-rezoning-to-allow-data-centers/"
+          }
+        ]
+      }
+    ],
+    "watch": ""
+  },
+  {
+    "id": "oh-rossford-qlevr-data-center",
+    "title": "Rossford, OH: QLEVR data center",
+    "place": "Rossford, OH",
+    "events": [
+      {
+        "date": "2026-11-14",
+        "event": "Approves special use permit and preliminary plan",
+        "sources": [
+          {
+            "outlet": "Sentinel Tribune",
+            "url": "https://www.sent-trib.com/2026/11/13/rossford-commission-oks-zoning-for-data-center/"
+          }
+        ]
+      },
+      {
+        "date": "2026-11-24",
+        "event": "Confirms construction is underway",
+        "sources": [
+          {
+            "outlet": "Sentinel Tribune",
+            "url": "https://www.sent-trib.com/2026/12/09/rossford-mayor-updates-chamber-on-economic-activities-data-center/"
+          }
+        ]
+      }
+    ],
+    "watch": ""
+  },
+  {
+    "id": "me-paris-moratorium",
+    "title": "Paris, ME: Temporary moratorium",
+    "place": "Paris, ME",
+    "events": [
+      {
+        "date": "2026-11-17",
+        "event": "Approves temporary moratorium unanimously",
+        "sources": [
+          {
+            "outlet": "Advertiser Democrat",
+            "url": "https://www.sunjournal.com/2026/11/18/paris-data-center-moratorium-unanimously-approved/"
+          }
+        ]
+      }
+    ],
+    "watch": "Town officials study the impacts and benefits of data center development."
+  },
+  {
+    "id": "ny-mamakating-planning-board-ban",
+    "title": "Mamakating, NY: Planning board ban",
+    "place": "Mamakating, NY",
+    "events": [
+      {
+        "date": "2026-11-23",
+        "event": "Backs data center ban",
+        "sources": [
+          {
+            "outlet": "Shawangunk Journal",
+            "url": "https://shawangunkjournal.com/news/2026/11/23/mamakating-backs-battery-project-data-center-ban/206aSM/"
+          }
+        ]
+      }
+    ],
+    "watch": ""
+  },
+  {
+    "id": "ny-mamakating-temporary-measure",
+    "title": "Mamakating, NY: Temporary measure",
+    "place": "Mamakating, NY",
+    "events": [
+      {
+        "date": "2026-11-24",
+        "event": "Tables proposed temporary data center measure",
+        "sources": [
+          {
+            "outlet": "Shawangunk Journal",
+            "url": "https://shawangunkjournal.com/news/2026/11/24/mamakating-budget-passes-but-data-centers-and-board-tensions-surface/564WGr/"
+          }
+        ]
+      }
+    ],
+    "watch": ""
+  },
+  {
+    "id": "national-baaja",
+    "title": "National: BAAJA",
+    "place": "national",
+    "events": [
+      {
+        "date": "2026-12-03",
+        "event": "Passes Senate 62–33",
+        "sources": [
+          {
+            "outlet": "Change Links Progressive",
+            "url": "https://change-links.org/congress-passes-baaja-fast-tracks-data-centers-guts-environment-regs-undermines-native-rights/?utm_source=rss&utm_medium=rss&utm_campaign=congress-passes-baaja-fast-tracks-data-centers-guts-environment-regs-undermines-native-rights"
+          }
+        ]
+      }
+    ],
+    "watch": ""
+  },
+  {
+    "id": "tx-afton-helios-expansion",
+    "title": "Afton, TX: Helios expansion",
+    "place": "Afton, TX",
+    "events": [
+      {
+        "date": "2026-12-03",
+        "event": "Files state paperwork for another campus building",
+        "sources": [
+          {
+            "outlet": "Caprock Courier",
+            "url": "https://www.caprockcourier.com/news/galaxy-digital-files-next-phase-development-helios-data-center-location-afton"
+          }
+        ]
+      }
+    ],
+    "watch": ""
+  },
+  {
+    "id": "nv-north-las-vegas-town-hall",
+    "title": "North Las Vegas, NV: Policy proposals",
+    "place": "North Las Vegas, NV",
+    "events": [
+      {
+        "date": "2026-12-07",
+        "event": "Discusses proposed moratorium and tax subsidy changes",
+        "sources": [
+          {
+            "outlet": "Eureka Sentinel",
+            "url": "https://eurekasentinel.com/2026/12/06/nevadans-air-data-center-ai-grievances-during-town-hall-hosted-by-teachers-union/"
+          }
+        ]
+      }
+    ],
+    "watch": ""
+  },
+  {
+    "id": "nc-high-point-forum-markets",
+    "title": "High Point, NC: Forum Markets",
+    "place": "High Point, NC",
+    "events": [
+      {
+        "date": "2026-12-01",
+        "event": "Projects first-quarter opening despite construction halt",
+        "sources": [
+          {
+            "outlet": "Thomasville Times",
+            "url": "https://www.hpenews.com/thomasville_times/data-center-eyes-opening/article_0a07edec-3900-564c-96e3-b0aa747120b3.html"
+          }
+        ]
+      }
+    ],
+    "watch": "Forum Markets expects the data center to come online in the first quarter of 2027 despite the city's construction halt."
+  },
+  {
+    "id": "tx-fayette-county-opposition-resolution",
+    "title": "Fayette County, TX: Opposition resolution",
+    "place": "Fayette County, TX",
+    "events": [
+      {
+        "date": "2026-12-07",
+        "event": "Defers resolution backing data center opponents",
+        "sources": [
+          {
+            "outlet": "Schulenburg Sticker",
+            "url": "https://www.schulenburgsticker.com/news/data-centers-debated-commissioners-meeting"
+          }
+        ]
+      }
+    ],
+    "watch": "Commissioners are scheduled to revisit the resolution on December 21."
+  },
+  {
+    "id": "il-power-act",
+    "title": "Illinois: POWER Act",
+    "place": "statewide",
+    "events": [
+      {
+        "date": "2026-11-18",
+        "event": "Rallies nearly 600 advocates for passage",
+        "sources": [
+          {
+            "outlet": "Chicago Reporter",
+            "url": "https://www.chicagoreporter.com/illinois-advocates-rally-at-capitol-urge-passage-of-power-act-to-regulate-data-centers/"
+          }
+        ]
+      }
+    ],
+    "watch": ""
+  },
+  {
+    "id": "co-johnstown-moratorium",
+    "title": "Johnstown, CO: Moratorium extension",
+    "place": "Johnstown, CO",
+    "events": [
+      {
+        "date": "2026-12-10",
+        "event": "Discusses extending data center moratorium",
+        "sources": [
+          {
+            "outlet": "Johnstown Breeze",
+            "url": "https://www.myjohnstownbreeze.com/article/2081,council-discusses-data-center-extension"
+          }
+        ]
+      }
+    ],
+    "watch": ""
+  },
+  {
+    "id": "oh-rossford-25-mw-cap",
+    "title": "Rossford, OH: 25 MW cap",
+    "place": "Rossford, OH",
+    "events": [
+      {
+        "date": "2026-12-10",
+        "event": "Certifies referendum capping capacity at 25 megawatts",
+        "sources": [
+          {
+            "outlet": "Sentinel Tribune",
+            "url": "https://www.sent-trib.com/2026/12/09/rossford-residents-to-decide-on-data-center-size-in-city-limits/"
+          }
+        ]
+      }
+    ],
+    "watch": "City Council must pass legislation to place the referendum on the ballot."
+  },
+  {
+    "id": "ga-stephens-county-data-center-ordinance",
+    "title": "Stephens County, GA: Data center ordinance",
+    "place": "Stephens County, GA",
+    "events": [
+      {
+        "date": "2026-12-10",
+        "event": "Holds first hearing on data center ordinance",
+        "sources": [
+          {
+            "outlet": "Toccoa Record",
+            "url": "https://www.thetoccoarecord.com/local-news/county-boc-holds-first-data-center-rules-hearing"
+          }
+        ]
+      }
+    ],
+    "watch": "Commissioners are expected to vote on the ordinance in January 2027."
+  }
+]
