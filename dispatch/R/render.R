@@ -3,7 +3,9 @@
 # Pages are knit from blog/packages/ (so the post template's assets resolve),
 # then moved one level down and the template's header links re-pointed.
 
-blog_packages <- path.expand("~/Dropbox/GitHub/blog/packages")
+blog_packages <- path.expand(Sys.getenv(
+  "BLOG_PACKAGES", "~/Dropbox/GitHub/blog/packages"
+))
 
 dispatch_nav <- function(active = "dispatch") {
   sprintf(paste0(

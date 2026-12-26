@@ -1,6 +1,7 @@
 # Build one Data Center Dispatch issue and render it into the blog.
 #
 #   Rscript scripts/run-dispatch.R             # regular: since last issue
+#   Rscript scripts/run-dispatch.R --if-due    # regular, only if 13+ days since last
 #   Rscript scripts/run-dispatch.R --baseline [--from=YYYY-MM-DD] [--to=..] [--date=..]
 #
 # The site shows only the latest issue plus a storylines box from the ledger;
@@ -19,6 +20,13 @@ issues_root <- file.path(dispatch_config$dispatch_dir, "issues")
 past <- sort(list.dirs(issues_root, recursive = FALSE))
 today <- as.Date(option("date", format(Sys.Date())))
 until <- as.Date(option("to", format(today)))
+
+# --if-due: only build an issue when the last one is at least 13 days old.
+if ("--if-due" %in% args && length(past) &&
+    as.numeric(today - as.Date(basename(tail(past, 1)))) < 13) {
+  message("Last issue ", basename(tail(past, 1)), " is under 13 days old; not due.")
+  quit(status = 0)
+}
 
 if (baseline || !length(past)) {
   mode <- "baseline"; since <- as.Date(option("from", "1900-01-01"))
