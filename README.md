@@ -190,6 +190,72 @@ Rscript scripts/build-canonical.R
 Recommendations are triage only. Durable decisions belong in
 `config/feed_overrides.csv`.
 
+## Feed health
+
+A two-step check of the published catalog, separate from rot maintenance:
+
+```sh
+Rscript scripts/check-health.R            # all feeds; --limit=N for a test sample
+Rscript scripts/render-feed-health.R      # render the blog's feed-health page into site/
+```
+
+- `check_feeds()` (in `R/health.R`) classifies each feed as **live** (newest
+  item within 7 days), **slow** (8–30 days), **stale** (older, or undated), or
+  **broken** (request or parse failure).
+- `check_text()` samples the three newest articles from each live or slow feed,
+  scrapes them with `textpress::read_urls()`, and records how many return at
+  least 150 words of body text.
+- Output: `output/health/YYYY-MM-DD-feeds.csv` (one row per feed; committed)
+  and `YYYY-MM-DD-items.csv` (every item pulled; ignored for size). No article
+  text is stored.
+
+The rendered page is published at
+[jtimm.net/packages/feed-health.html](https://jtimm.net/packages/feed-health.html).
+
+## Data Center Dispatch
+
+A fortnightly, automated roundup of local coverage of data centers, built from
+the catalog and published at
+[jtimm.net/packages/data-center-dispatch/](https://jtimm.net/packages/data-center-dispatch/).
+
+```sh
+Rscript scripts/collect-items.R            # weekly compact snapshot -> output/items/
+Rscript scripts/run-dispatch.R --if-due    # build an issue if the last is 13+ days old
+Rscript scripts/run-dispatch.R --baseline --from=YYYY-MM-DD --to=YYYY-MM-DD --date=YYYY-MM-DD
+```
+
+Per issue (`dispatch/R/dispatch.R`):
+
+1. Collect topic hits from `output/items/*.csv.gz` since the last issue, skip
+   URLs already used, and collapse syndicated copies by headline.
+2. Scrape the hits (text is used for triage, not stored).
+3. **Triage**: one small LLM call per article returns relevance, place, action
+   type, and a one-sentence summary. Summaries whose numbers do not appear in
+   the source fall back to the headline.
+4. **Write**: one freeform LLM call produces the issue with `[id]` citation
+   markers; code replaces them with dated links and drops unknown ids.
+5. **Ledger**: one LLM call proposes storyline updates, which code merges into
+   `ledger.json`. The page's Storylines panel is built from the ledger.
+
+Prompts live in `dispatch/prompts/`; models are set in `dispatch_config`.
+Each issue's raw text, cited text, triage table, ledger, and used URLs are kept
+under `dispatch/issues/YYYY-MM-DD/`. The site shows only the latest issue
+(`site/data-center-dispatch/index.html`). LLM steps read `OPENAI_API_KEY` from
+the environment.
+
+## Automation
+
+`.github/workflows/dispatch.yml` runs Mondays at 12:00 UTC:
+
+- every week: collect an items snapshot;
+- every other week: build a dispatch issue (`--if-due`);
+- first Monday of the month: run the feed health check and render its page.
+
+It commits results to this repo (`output/items/`, `output/health/*-feeds.csv`,
+`dispatch/issues/`, `site/`). The blog's own Monday 13:00 UTC workflow copies
+the pages in `site/` into the website. The only secret is `OPENAI_API_KEY`.
+Manual runs can force an issue or a health check from the Actions tab.
+
 ## Layout
 
 ```text
@@ -197,8 +263,10 @@ config/             3DL source, RSS discovery paths, reviewed overrides
 R/                  ingestion, validation, discovery, reconciliation, review
 scripts/            executable pipeline and review stages
 tests/              executable checks
+dispatch/           dispatch prompts, R functions, and per-issue outputs
+site/               rendered pages copied into the blog by its workflow
 data-intermediate/  checkpoints, audits, and review tables (ignored)
-output/              one published nationwide CSV
+output/             published CSV, health results, weekly item snapshots
 ```
 
 `run-stage1.R` downloads the upstream snapshot into `data-raw/` (created on first run; ignored by git).

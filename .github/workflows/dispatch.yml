@@ -3,12 +3,17 @@ name: Collect items and publish Data Center Dispatch
 on:
   schedule:
     # Mondays at 12:00 UTC: collect every week; build an issue every other week.
-    # The blog's 13:00 UTC workflow copies site/data-center-dispatch/ into the site.
+    # First Monday of each month: also run the feed health check.
+    # The blog's 13:00 UTC workflow copies site/ pages into the blog.
     - cron: "0 12 * * 1"
   workflow_dispatch:
     inputs:
       force_issue:
         description: "Build an issue even if the last one is under 13 days old"
+        type: boolean
+        default: false
+      force_health:
+        description: "Run the feed health check even if it is not the first Monday"
         type: boolean
         default: false
 
@@ -18,7 +23,7 @@ permissions:
 jobs:
   dispatch:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
 
     steps:
       - name: Checkout local-rags-rss
@@ -52,6 +57,10 @@ jobs:
             pbapply
             rmarkdown
             knitr
+            DT
+            ggplot2
+            scales
+            htmltools
 
       - name: Collect this week's items
         run: Rscript scripts/collect-items.R --cores=16
@@ -67,11 +76,22 @@ jobs:
             Rscript scripts/run-dispatch.R --if-due
           fi
 
+      - name: Monthly feed health check (first Monday of the month)
+        env:
+          BLOG_PACKAGES: ${{ github.workspace }}/blog/packages
+        run: |
+          if [ "$(date -u +%-d)" -le 7 ] || [ "${{ inputs.force_health }}" = "true" ]; then
+            Rscript scripts/check-health.R --cores=16
+            Rscript scripts/render-feed-health.R
+          else
+            echo "Not the first Monday; skipping health check."
+          fi
+
       - name: Commit snapshot and issue files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add output/items dispatch/issues site
+          git add output/items output/health/*-feeds.csv dispatch/issues site
           if ! git diff --cached --quiet; then
             git commit -m "Dispatch: items snapshot $(date -u +%Y-%m-%d)"
             git pull --rebase
