@@ -6,3 +6,5 @@ data-intermediate/*
 output/*
 !data-intermediate/.gitkeep
 !output/local_rags_rss.csv
+!output/health/
+output/health/*-items.csv
