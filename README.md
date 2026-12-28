@@ -141,7 +141,7 @@ do not mean those directories were independently crawled here.
 - 8,823 publisher homepages checked where supplied feeds were absent or unusable
 - 1,596 additional usable feeds found by discovery
 - 7,738 reconciled publication identities
-- **1,612 selected unique feeds** → `output/local_rags_rss.csv`
+- **1,610 selected unique feeds** → `output/local_rags_rss.csv`
 
 Most selected feeds were found or confirmed on the live web rather than taken
 at face value from the upstream seed.
